@@ -1,0 +1,72 @@
+# Publishes a release that Foundry can install and update.
+# Every push to main checks the "version" in module.json: if there is no release
+# with that version yet, it builds module.zip + module.json and publishes release v<version>.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Releases whose tag isn't part of the current history (e.g. after the history was rewritten)
+      # are removed, together with their tags.
+      - name: Remove releases from an old history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for tag in $(gh release list --limit 200 --json tagName -q '.[].tagName'); do
+            if ! git merge-base --is-ancestor "refs/tags/$tag" HEAD 2>/dev/null; then
+              echo "Removing release $tag (not in the current history)"
+              gh release delete "$tag" --yes --cleanup-tag
+            fi
+          done
+
+      - name: Read the version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(jq -r .version module.json)"
+          TAG="v${VERSION}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists: bump the version in module.json to publish a new one."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Point module.json at this release
+        if: steps.version.outputs.exists == 'false'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          REPO="https://github.com/${GITHUB_REPOSITORY}"
+          jq --arg repo "$REPO" --arg tag "$TAG" '
+            .url = $repo
+            | .manifest = ($repo + "/releases/latest/download/module.json")
+            | .download = ($repo + "/releases/download/" + $tag + "/module.zip")
+          ' module.json > module.tmp && mv module.tmp module.json
+          cat module.json
+
+      - name: Build module.zip
+        if: steps.version.outputs.exists == 'false'
+        run: zip -r module.zip module.json manifest.webmanifest login.html setup.html scripts styles lang assets vendor README.md
+
+      - name: Publish the release
+        if: steps.version.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" module.zip module.json --target "$GITHUB_SHA" --title "$TAG" --generate-notes

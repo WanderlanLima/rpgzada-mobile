@@ -1,0 +1,187 @@
+{
+  "RM": {
+    "Settings": {
+      "Mode": {
+        "Name": "Interface de celular",
+        "Hint": "Automático liga a interface de celular em telas de toque sem mouse (celulares e tablets pequenos). Vale só para este aparelho.",
+        "Auto": "Automático",
+        "On": "Sempre ligada",
+        "Off": "Desligada (interface de computador)"
+      },
+      "Gestures": {
+        "Name": "Gestos de toque no mapa",
+        "Hint": "Pinça para zoom, arrastar para mover o mapa, toque para mover o token e pressionar e segurar para clique direito."
+      },
+      "QuickRoll": {
+        "Name": "Rolagem rápida",
+        "Hint": "Rola direto, sem a janela de vantagem/desvantagem e bônus."
+      },
+      "Haptics": {
+        "Name": "Vibrar ao tocar"
+      },
+      "ForceLandscape": {
+        "Name": "Forçar tela cheia e paisagem",
+        "Hint": "Pede para entrar em tela cheia e trava o celular deitado. No iPhone, pede para girar o aparelho."
+      },
+      "UiScale": {
+        "Name": "Escala dos menus",
+        "Hint": "Ajuste manual, aplicado por cima da adaptação automática à tela (1 = sem ajuste). Também muda em Mais → Escala dos menus."
+      }
+    },
+    "Nav": {
+      "map": "Mapa",
+      "sheet": "Ficha",
+      "chat": "Chat",
+      "combat": "Combate",
+      "more": "Mais"
+    },
+    "Tab": {
+      "chat": "Chat",
+      "combat": "Combate",
+      "scenes": "Cenas",
+      "actors": "Atores",
+      "items": "Itens",
+      "journal": "Diário",
+      "tables": "Tabelas",
+      "cards": "Cartas",
+      "macros": "Macros",
+      "playlists": "Músicas",
+      "compendium": "Compêndios",
+      "settings": "Configurações"
+    },
+    "Map": {
+      "Center": "Centralizar no meu token",
+      "Measure": "Medir distância",
+      "Target": "Marcar alvos",
+      "TapMove": "Tocar para mover",
+      "Tools": "Ferramentas da cena",
+      "MeasureHint": "Toque no ponto de partida e depois no destino.",
+      "MeasurePickEnd": "Agora toque no destino.",
+      "MeasureResult": "Distância: {distance} {units}",
+      "TargetHint": "Toque nos tokens para marcar ou desmarcar como alvo. Toque no chão para limpar.",
+      "TapMoveOn": "Tocar no mapa move o token selecionado.",
+      "TapMoveOff": "Tocar no mapa não move mais o token.",
+      "NoToken": "Você não tem um token nesta cena.",
+      "Blocked": "Caminho bloqueado por uma parede."
+    },
+    "Sheet": {
+      "Tab": {
+        "main": "Geral",
+        "tests": "Testes",
+        "actions": "Ações",
+        "spells": "Magias",
+        "items": "Itens"
+      },
+      "NoActor": "Nenhum personagem seu foi encontrado.",
+      "OpenActors": "Abrir Atores",
+      "OtherSystem": "A ficha de celular é feita para D&D 5e. Toque no botão no canto para abrir a ficha completa.",
+      "Error": "Não foi possível mostrar esta aba. Use a ficha completa.",
+      "FullSheet": "Ficha completa",
+      "HP": "PV",
+      "AC": "CA",
+      "Init": "Inic.",
+      "Speed": "Desloc.",
+      "Prof": "Proficiência",
+      "HPAmount": "Quantidade",
+      "Damage": "Dano",
+      "Heal": "Curar",
+      "Temp": "Temp.",
+      "DeathSaves": "Testes contra a morte",
+      "Successes": "Sucessos",
+      "Failures": "Falhas",
+      "RollDeath": "Rolar teste contra a morte",
+      "Inspiration": "Inspiração",
+      "HitDice": "Dados de vida",
+      "Exhaustion": "Exaustão",
+      "Conditions": "Condições",
+      "ShortRest": "Descanso curto",
+      "LongRest": "Descanso longo",
+      "Check": "Teste",
+      "Save": "Resist.",
+      "Skills": "Perícias",
+      "Passive": "passiva",
+      "Weapons": "Armas",
+      "Features": "Habilidades",
+      "Consumables": "Consumíveis",
+      "Equipment": "Equipamento",
+      "NoActions": "Nenhuma ação encontrada. Equipe uma arma ou veja os itens.",
+      "Cantrips": "Truques",
+      "Level": "Nível",
+      "Pact": "Magia de pacto",
+      "NoSpells": "Este personagem não tem magias.",
+      "NoItems": "Inventário vazio.",
+      "NotPrepared": "não preparada",
+      "Concentration": "Concentração",
+      "Ritual": "Ritual",
+      "Details": "Detalhes"
+    },
+    "More": {
+      "Foundry": "Foundry",
+      "Map": "Mapa",
+      "Phone": "Celular",
+      "Hotbar": "Barra de macros",
+      "Pause": "Pausar jogo",
+      "Resume": "Retomar jogo",
+      "Fullscreen": "Tela cheia",
+      "Install": "Instalar como app",
+      "QuickRoll": "Rolagem rápida",
+      "Haptics": "Vibração",
+      "Desktop": "Interface de computador",
+      "DesktopConfirm": "Voltar para a interface normal do Foundry neste aparelho? Para reativar: Configurações → Configurar opções → RPGzada Mobile.",
+      "Logout": "Sair"
+    },
+    "Install": {
+      "Title": "Instalar como app",
+      "iOS": "Abra a tela de entrada do celular (botão abaixo), toque em Compartilhar (o quadrado com a seta) e depois em \"Adicionar à Tela de Início\".",
+      "Android": "Abra a tela de entrada do celular (botão abaixo), toque no menu ⋮ e depois em \"Instalar app\".",
+      "Note": "O app abre direto nessa tela de entrada, em tela cheia e com o celular deitado.",
+      "OpenLogin": "Abrir a tela de entrada do celular"
+    },
+    "Combat": {
+      "YourTurn": "É a sua vez: {name}!"
+    },
+    "Tip": {
+      "Gestures": "Celular: arraste o mapa com um dedo, pinça para zoom, toque no chão para mover seu token, toque duas vezes no token para abrir a ficha e pressione e segure para o menu (clique direito)."
+    },
+    "Gate": {
+      "FullTitle": "Tela cheia",
+      "FullText": "O jogo fica melhor em tela cheia, com o celular deitado.",
+      "FullButton": "Jogar em tela cheia",
+      "Skip": "Continuar assim",
+      "RotateTitle": "Gire o celular",
+      "RotateText": "Deite o celular para jogar com o mapa inteiro na tela.",
+      "RotateSkip": "Jogar em pé mesmo"
+    },
+    "Scale": {
+      "Title": "Escala dos menus",
+      "Smaller": "Diminuir",
+      "Bigger": "Aumentar",
+      "Reset": "Padrão",
+      "Auto": "+ automático desta tela ({auto}%)"
+    },
+    "Gfx": {
+      "Title": "Qualidade gráfica",
+      "Back": "Voltar",
+      "Intro": "Escolha entre imagem mais bonita e celular mais leve. Vale só para este aparelho e recarrega o jogo ao aplicar.",
+      "Quality": "Qualidade",
+      "Current": "(atual)",
+      "custom": "Personalizada",
+      "max": "Máxima",
+      "maxHint": "Todos os efeitos e a melhor imagem. Para celulares potentes.",
+      "high": "Alta",
+      "highHint": "Imagem nítida com quase todos os efeitos. Bom equilíbrio.",
+      "medium": "Média",
+      "mediumHint": "Menos efeitos de luz e sombra. Esquenta menos.",
+      "low": "Baixa",
+      "lowHint": "O mais leve possível. Para celulares simples ou bateria fraca.",
+      "Fps": "Fluidez",
+      "FpsHint": "Mais quadros por segundo deixam o mapa mais suave, mas gastam mais bateria.",
+      "Sharp": "Nitidez",
+      "SharpOn": "Resolução total da tela",
+      "SharpOff": "Resolução reduzida",
+      "SharpHint": "Desenha o mapa na resolução real do celular: imagens bem mais nítidas, porém mais pesado.",
+      "Apply": "Aplicar e recarregar",
+      "Applied": "Qualidade gráfica alterada. Recarregando…"
+    }
+  }
+}

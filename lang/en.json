@@ -1,0 +1,187 @@
+{
+  "RM": {
+    "Settings": {
+      "Mode": {
+        "Name": "Mobile interface",
+        "Hint": "Automatic turns the mobile interface on for touch screens without a mouse (phones and small tablets). Applies to this device only.",
+        "Auto": "Automatic",
+        "On": "Always on",
+        "Off": "Off (desktop interface)"
+      },
+      "Gestures": {
+        "Name": "Touch gestures on the map",
+        "Hint": "Pinch to zoom, drag to pan, tap to move your token and press and hold for right-click."
+      },
+      "QuickRoll": {
+        "Name": "Quick rolls",
+        "Hint": "Roll straight away, without the advantage/disadvantage and bonus window."
+      },
+      "Haptics": {
+        "Name": "Vibrate on touch"
+      },
+      "ForceLandscape": {
+        "Name": "Force full screen and landscape",
+        "Hint": "Asks to go full screen and locks the phone sideways. On iPhone, asks to turn the device."
+      },
+      "UiScale": {
+        "Name": "Menu scale",
+        "Hint": "Manual adjustment applied on top of the automatic screen fit (1 = none). Also in More → Menu scale."
+      }
+    },
+    "Nav": {
+      "map": "Map",
+      "sheet": "Sheet",
+      "chat": "Chat",
+      "combat": "Combat",
+      "more": "More"
+    },
+    "Tab": {
+      "chat": "Chat",
+      "combat": "Combat",
+      "scenes": "Scenes",
+      "actors": "Actors",
+      "items": "Items",
+      "journal": "Journal",
+      "tables": "Tables",
+      "cards": "Cards",
+      "macros": "Macros",
+      "playlists": "Playlists",
+      "compendium": "Compendiums",
+      "settings": "Settings"
+    },
+    "Map": {
+      "Center": "Center on my token",
+      "Measure": "Measure distance",
+      "Target": "Target tokens",
+      "TapMove": "Tap to move",
+      "Tools": "Scene tools",
+      "MeasureHint": "Tap the starting point, then the destination.",
+      "MeasurePickEnd": "Now tap the destination.",
+      "MeasureResult": "Distance: {distance} {units}",
+      "TargetHint": "Tap tokens to target or untarget them. Tap the ground to clear.",
+      "TapMoveOn": "Tapping the map moves the selected token.",
+      "TapMoveOff": "Tapping the map no longer moves the token.",
+      "NoToken": "You have no token in this scene.",
+      "Blocked": "The path is blocked by a wall."
+    },
+    "Sheet": {
+      "Tab": {
+        "main": "Main",
+        "tests": "Checks",
+        "actions": "Actions",
+        "spells": "Spells",
+        "items": "Items"
+      },
+      "NoActor": "No character of yours was found.",
+      "OpenActors": "Open Actors",
+      "OtherSystem": "The mobile sheet is made for D&D 5e. Use the button in the corner to open the full sheet.",
+      "Error": "This tab could not be shown. Use the full sheet.",
+      "FullSheet": "Full sheet",
+      "HP": "HP",
+      "AC": "AC",
+      "Init": "Init.",
+      "Speed": "Speed",
+      "Prof": "Proficiency",
+      "HPAmount": "Amount",
+      "Damage": "Damage",
+      "Heal": "Heal",
+      "Temp": "Temp",
+      "DeathSaves": "Death saves",
+      "Successes": "Successes",
+      "Failures": "Failures",
+      "RollDeath": "Roll death save",
+      "Inspiration": "Inspiration",
+      "HitDice": "Hit dice",
+      "Exhaustion": "Exhaustion",
+      "Conditions": "Conditions",
+      "ShortRest": "Short rest",
+      "LongRest": "Long rest",
+      "Check": "Check",
+      "Save": "Save",
+      "Skills": "Skills",
+      "Passive": "passive",
+      "Weapons": "Weapons",
+      "Features": "Features",
+      "Consumables": "Consumables",
+      "Equipment": "Equipment",
+      "NoActions": "No actions found. Equip a weapon or check the items.",
+      "Cantrips": "Cantrips",
+      "Level": "Level",
+      "Pact": "Pact magic",
+      "NoSpells": "This character has no spells.",
+      "NoItems": "Empty inventory.",
+      "NotPrepared": "not prepared",
+      "Concentration": "Concentration",
+      "Ritual": "Ritual",
+      "Details": "Details"
+    },
+    "More": {
+      "Foundry": "Foundry",
+      "Map": "Map",
+      "Phone": "Phone",
+      "Hotbar": "Macro bar",
+      "Pause": "Pause game",
+      "Resume": "Resume game",
+      "Fullscreen": "Fullscreen",
+      "Install": "Install as app",
+      "QuickRoll": "Quick rolls",
+      "Haptics": "Vibration",
+      "Desktop": "Desktop interface",
+      "DesktopConfirm": "Switch back to Foundry's normal interface on this device? To turn it back on: Settings → Configure Settings → RPGzada Mobile.",
+      "Logout": "Log out"
+    },
+    "Install": {
+      "Title": "Install as app",
+      "iOS": "Open the mobile entry page (button below), tap Share (the square with the arrow), then \"Add to Home Screen\".",
+      "Android": "Open the mobile entry page (button below), tap the ⋮ menu, then \"Install app\".",
+      "Note": "The app opens straight on that entry page, full screen and sideways.",
+      "OpenLogin": "Open the mobile entry page"
+    },
+    "Combat": {
+      "YourTurn": "It's your turn: {name}!"
+    },
+    "Tip": {
+      "Gestures": "Phone: drag the map with one finger, pinch to zoom, tap the ground to move your token, double-tap your token for its sheet, and press and hold for the menu (right-click)."
+    },
+    "Gate": {
+      "FullTitle": "Full screen",
+      "FullText": "The game works best full screen, with the phone sideways.",
+      "FullButton": "Play full screen",
+      "Skip": "Continue like this",
+      "RotateTitle": "Turn your phone",
+      "RotateText": "Turn the phone sideways to see the whole map.",
+      "RotateSkip": "Play upright anyway"
+    },
+    "Scale": {
+      "Title": "Menu scale",
+      "Smaller": "Smaller",
+      "Bigger": "Bigger",
+      "Reset": "Default",
+      "Auto": "+ this screen's automatic fit ({auto}%)"
+    },
+    "Gfx": {
+      "Title": "Graphics quality",
+      "Back": "Back",
+      "Intro": "Choose between a nicer picture and a lighter phone. Applies to this device only and reloads the game.",
+      "Quality": "Quality",
+      "Current": "(current)",
+      "custom": "Custom",
+      "max": "Maximum",
+      "maxHint": "All effects and the best picture. For powerful phones.",
+      "high": "High",
+      "highHint": "Sharp picture with almost every effect. A good balance.",
+      "medium": "Medium",
+      "mediumHint": "Fewer light and shadow effects. Runs cooler.",
+      "low": "Low",
+      "lowHint": "As light as possible. For simple phones or low battery.",
+      "Fps": "Smoothness",
+      "FpsHint": "More frames per second make the map smoother but use more battery.",
+      "Sharp": "Sharpness",
+      "SharpOn": "Full screen resolution",
+      "SharpOff": "Reduced resolution",
+      "SharpHint": "Draws the map at the phone's real resolution: much sharper images, but heavier.",
+      "Apply": "Apply and reload",
+      "Applied": "Graphics quality changed. Reloading…"
+    }
+  }
+}
