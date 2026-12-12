@@ -781,6 +781,14 @@ body.rm-mobile #sidebar :is(textarea#chat-message, .chat-form textarea) {
   transition: height 0.15s;
 }
 body.rm-mobile #sidebar :is(textarea#chat-message, .chat-form textarea)[data-rm-typing] { height: 96px !important; }
+/* v14: the chat box is a ProseMirror editor */
+body.rm-mobile #sidebar :is(#chat-message, .chat-form, .chat-input) .ProseMirror {
+  min-height: 40px !important;
+  max-height: 120px !important;
+  overflow-y: auto !important;
+  font-size: 16px !important;
+}
+body.rm-mobile #sidebar :is(#chat-message, .chat-input):has(.ProseMirror) { flex: none !important; height: auto !important; min-height: 0 !important; }
 body.rm-mobile #sidebar :is(.chat-form, #chat-form) { flex: none !important; gap: 4px; }
 body.rm-mobile #sidebar :is(#chat-controls, .chat-controls) { flex: none !important; min-height: 0 !important; }
 

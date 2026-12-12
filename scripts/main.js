@@ -1,4 +1,4 @@
-import { MODULE_ID, setting } from "./util.js";
+import { MODULE_ID, setting, attempt } from "./util.js";
 import { registerSettings, isTouchDevice, shouldUseMobileShell } from "./config.js";
 import { setupViewport, suppressLowResolutionWarning } from "./viewport.js";
 import { CanvasTouch, moveTokenTo } from "./touch-canvas.js";
@@ -25,14 +25,14 @@ Hooks.once("init", () => {
 
   if (state.shell) {
     document.body.classList.add("rm-mobile");
-    setupViewport();
-    suppressLowResolutionWarning();
+    attempt("viewport", setupViewport);
+    attempt("low resolution warning", suppressLowResolutionWarning);
   }
 
   // Must be set up now, before Foundry creates the canvas, so our listeners run before PIXI's
   if (state.touch && setting("gestures")) {
-    state.canvasTouch = new CanvasTouch();
-    initTouchUI();
+    state.canvasTouch = attempt("map gestures", () => new CanvasTouch()) ?? null;
+    attempt("touch interface", initTouchUI);
   }
 
   const mod = game.modules.get(MODULE_ID);
@@ -52,8 +52,9 @@ Hooks.once("i18nInit", () => {
 Hooks.once("setup", () => {
   if (!state.shell) return;
   // Double-tapping a token you own opens the mobile sheet instead of the desktop one
-  const proto = CONFIG.Token.objectClass.prototype;
-  const original = proto._onClickLeft2;
+  const proto = CONFIG.Token?.objectClass?.prototype;
+  const original = proto?._onClickLeft2;
+  if (typeof original !== "function") return;
   proto._onClickLeft2 = function (event) {
     if (Shell.ready && this.actor?.isOwner) return Shell.openSheet(this.actor);
     return original.call(this, event);
@@ -62,7 +63,7 @@ Hooks.once("setup", () => {
 
 Hooks.once("ready", () => {
   if (state.shell) {
-    Shell.init(state);
+    attempt("mobile interface", () => Shell.init(state));
     hideLowResolutionWarning(); // removes it now and every time Foundry shows it again
   }
   console.log(`${MODULE_ID} | ready (touch: ${state.touch}, mobile layout: ${state.shell})`);

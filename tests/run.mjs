@@ -431,6 +431,37 @@ game.system.id = "dnd5e";
   assert.equal(ta.getAttribute("inputmode"), "none", "back to quiet after leaving");
   form.remove();
 }
+{ // v14: the chat box is a ProseMirror editor (contenteditable), not a textarea
+  const form = document.createElement("form"); form.className = "chat-form";
+  const pm = document.createElement("div"); pm.id = "chat-message";
+  const ed = document.createElement("div"); ed.className = "ProseMirror"; ed.setAttribute("contenteditable", "true"); ed.tabIndex = 0;
+  const para = document.createElement("p"); ed.append(para); pm.append(ed); form.append(pm);
+  const dice = document.createElement("button"); dice.type = "button"; form.append(dice);
+  document.getElementById("sidebar").append(form);
+  dice.addEventListener("click", () => ed.focus());
+  dice.click();
+  assert.equal(ed.getAttribute("inputmode"), "none", "v14: dice don't open the keyboard");
+  ed.blur(); await new Promise(r => setTimeout(r, 5));
+  para.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, pointerType: "touch" }));
+  ed.focus();
+  assert.equal(ed.getAttribute("inputmode"), "text", "v14: tapping the editor opens the keyboard");
+  form.remove();
+}
+{ // v14: CONFIG.statusEffects keyed by id
+  const util = await import(path.join(BUILD, "util.js"));
+  const saved = CONFIG.statusEffects;
+  CONFIG.statusEffects = { prone: { name: "Caído", img: "p.svg" }, dead: { name: "Morto", img: "d.svg" }, secret: { name: "x", img: "y", hud: false } };
+  assert.deepEqual(util.statusEffectList().map(s => s.id), ["prone", "dead"]);
+  const proxied = new Proxy([...saved], { get: (t, k) => (k in t ? t[k] : t.find(e => e.id === k)) });
+  CONFIG.statusEffects = proxied;
+  assert.deepEqual(util.statusEffectList().map(s => s.id), ["prone", "dead"]);
+  CONFIG.statusEffects = saved;
+}
+{ // one broken feature doesn't stop the others
+  const util = await import(path.join(BUILD, "util.js"));
+  assert.equal(util.attempt("boom", () => { throw new Error("x"); }), undefined);
+  assert.equal(util.attempt("ok", () => 7), 7);
+}
 assert.equal(document.documentElement.style.getPropertyValue("--rm-zoom"), "0.85", "auto scale for a 390px-wide phone");
 
 /* ---- graphics quality page ---- */

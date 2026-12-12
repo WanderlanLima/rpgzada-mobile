@@ -48,3 +48,24 @@ export async function safely(fn) {
     ui.notifications?.error(err?.message ?? String(err));
   }
 }
+
+/**
+ * Run one feature's setup; if it fails (e.g. something changed in a new Foundry version),
+ * log it and let every other feature carry on.
+ */
+export function attempt(name, fn) {
+  try {
+    return fn();
+  } catch (err) {
+    console.error(`${MODULE_ID} | "${name}" could not start`, err);
+    return undefined;
+  }
+}
+
+/** CONFIG.statusEffects as a plain list: an array in v13, an array-like proxy keyed by id in v14. */
+export function statusEffectList() {
+  const raw = CONFIG.statusEffects;
+  const list = Array.isArray(raw) ? [...raw]
+    : Object.entries(raw ?? {}).filter(([k]) => Number.isNaN(Number(k))).map(([id, e]) => ({ id, ...e }));
+  return list.filter(s => s?.id && s.hud !== false && (s.img || s.icon));
+}

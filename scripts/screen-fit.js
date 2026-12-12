@@ -52,7 +52,11 @@ export async function stepAdjustment(direction, settings) {
  * Dice buttons (and other tools) put text in it and focus it, which would open the keyboard on
  * every die. So the box is marked inputmode="none" (no keyboard) until a finger touches it.
  */
-const CHAT_INPUT = "textarea#chat-message, .chat-form textarea, #chat-form textarea, textarea.chat-input";
+const CHAT_INPUT = [
+  "textarea#chat-message", ".chat-form textarea", "#chat-form textarea", "textarea.chat-input",          // v13
+  "#chat-message [contenteditable=true]", "#chat-message[contenteditable=true]",                           // v14: ProseMirror
+  ".chat-form [contenteditable=true]", "#chat-form [contenteditable=true]", ".chat-input [contenteditable=true]"
+].join(", ");
 
 export function guardChatKeyboard() {
   const quiet = el => {

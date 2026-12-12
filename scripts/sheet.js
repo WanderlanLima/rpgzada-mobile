@@ -1,4 +1,4 @@
-import { MODULE_ID, t, esc, signed, setting, vibrate, safely, debounce } from "./util.js";
+import { MODULE_ID, t, esc, signed, setting, vibrate, safely, debounce, statusEffectList } from "./util.js";
 
 /* -------------------------------------------- */
 /*  dnd5e compatibility (3.x, 4.x, 5.x)         */
@@ -267,7 +267,7 @@ export class MobileSheet {
         </div>
       </section>`);
 
-    const statuses = CONFIG.statusEffects.filter(s => s.id && s.hud !== false && (s.img || s.icon));
+    const statuses = statusEffectList();
     parts.push(`
       <section>
         <h3>${t("Sheet.Conditions")}</h3>

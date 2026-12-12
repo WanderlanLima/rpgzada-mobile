@@ -1,4 +1,4 @@
-import { t, esc, vibrate, safely } from "./util.js";
+import { t, esc, vibrate, safely, statusEffectList } from "./util.js";
 
 /**
  * Quick panel for a token (long press on a token you control):
@@ -62,7 +62,7 @@ export class TokenPanel {
     if (!token) return;
     const actor = token.actor;
     const bars = this.#bars();
-    const statuses = CONFIG.statusEffects.filter(s => s.id && s.hud !== false && (s.img || s.icon));
+    const statuses = statusEffectList();
     const active = actor?.statuses ?? new Set();
     this.el.innerHTML = `
       <header>

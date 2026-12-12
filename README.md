@@ -6,7 +6,7 @@
 
 **Jogue Foundry VTT pelo celular, com o mapa, a ficha e o chat na palma da mão.**
 
-[![Foundry v13](https://img.shields.io/badge/Foundry-v13-ff6400?style=flat-square)](https://foundryvtt.com)
+[![Foundry v13 e v14](https://img.shields.io/badge/Foundry-v13%20%7C%20v14-ff6400?style=flat-square)](https://foundryvtt.com)
 [![D&D 5e](https://img.shields.io/badge/Sistema-D%26D%205e-c0392b?style=flat-square)](https://github.com/foundryvtt/dnd5e)
 [![Versão](https://img.shields.io/github/v/release/WanderlanLima/rpgzada-mobile?style=flat-square&label=vers%C3%A3o&color=e0a33c)](https://github.com/WanderlanLima/rpgzada-mobile/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/WanderlanLima/rpgzada-mobile/total?style=flat-square&color=4cae63)](https://github.com/WanderlanLima/rpgzada-mobile/releases)
@@ -43,7 +43,7 @@ O Foundry VTT foi feito para computador: no celular, os botões ficam minúsculo
 
 ## 📥 Instalação
 
-> Só o **mestre** (quem administra o servidor) faz isso, uma vez.
+> Só o **mestre** (quem administra o servidor) faz isso, uma vez. Funciona no **Foundry v13 e v14**.
 
 1. Na tela inicial do Foundry, abra **Add-on Modules** e clique em **Install Module**.
 2. No campo **Manifest URL** (lá embaixo), cole:
@@ -428,5 +428,5 @@ A Action [**Release**](.github/workflows/release.yml) percebe a versão nova, ge
 ---
 
 <div align="center">
-<sub>Feito para a mesa da RPGzada 🎲 · Foundry VTT v13 · D&D 5e</sub>
+<sub>Feito para a mesa da RPGzada 🎲 · Foundry VTT v13 e v14 · D&D 5e</sub>
 </div>

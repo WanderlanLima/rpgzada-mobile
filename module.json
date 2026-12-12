@@ -2,7 +2,7 @@
   "id": "rpgzada-mobile",
   "title": "RPGzada Mobile",
   "description": "Interface de celular e controles por toque para o Foundry VTT: mapa com pinça e arrastar, toque para mover, ficha de D&D 5e com rolagens, chat, combate e acesso a todo o resto do Foundry.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "authors": [
     {
       "name": "RPGzada"
@@ -10,7 +10,7 @@
   ],
   "compatibility": {
     "minimum": "13",
-    "verified": "13.351"
+    "verified": "14.371"
   },
   "esmodules": [
     "scripts/main.js"
@@ -33,6 +33,6 @@
   ],
   "url": "https://github.com/WanderlanLima/rpgzada-mobile",
   "manifest": "https://github.com/WanderlanLima/rpgzada-mobile/releases/latest/download/module.json",
-  "download": "https://github.com/WanderlanLima/rpgzada-mobile/releases/download/v0.5.0/module.zip",
+  "download": "https://github.com/WanderlanLima/rpgzada-mobile/releases/download/v0.6.0/module.zip",
   "bugs": "https://github.com/WanderlanLima/rpgzada-mobile/issues"
 }

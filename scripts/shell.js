@@ -1,4 +1,4 @@
-import { MODULE_ID, t, esc, vibrate, setting, safely } from "./util.js";
+import { MODULE_ID, t, esc, vibrate, setting, safely, attempt } from "./util.js";
 import { MobileSheet } from "./sheet.js";
 import { ADJUST, applyScale, guardChatKeyboard, autoScale, adjustment, stepAdjustment } from "./screen-fit.js";
 import { TokenPanel } from "./token-panel.js";
@@ -72,25 +72,27 @@ class MobileShell {
     document.getElementById("rm-more").addEventListener("click", ev => this.#onMore(ev));
     document.getElementById("rm-fabs").addEventListener("click", ev => this.#onFab(ev));
 
-    this.tokenPanel = new TokenPanel({ openSheet: actor => this.openSheet(actor) });
+    this.tokenPanel = attempt("token panel", () => new TokenPanel({ openSheet: actor => this.openSheet(actor) }));
     if (this.touch) {
       this.touch.onToolChange = () => this.#renderFabs();
       this.touch.onOpenSheet = actor => this.openSheet(actor);
-      this.touch.onTokenMenu = token => this.tokenPanel.open(token);
+      if (this.tokenPanel) this.touch.onTokenMenu = token => this.tokenPanel.open(token);
     }
-    initKeepAwake();
-    initReconnect();
-    initImageViewer();
+    attempt("keep awake", initKeepAwake);
+    attempt("reconnect", initReconnect);
+    attempt("image viewer", initImageViewer);
 
-    this.#markSidebarAncestors();
-    applyScale();
-    window.addEventListener("orientationchange", () => setTimeout(applyScale, 300));
-    window.addEventListener("resize", () => applyScale());
-    guardChatKeyboard();
-    this.#registerHooks();
-    this.#renderFabs();
+    attempt("sidebar", () => this.#markSidebarAncestors());
+    attempt("scale", () => {
+      applyScale();
+      window.addEventListener("orientationchange", () => setTimeout(applyScale, 300));
+      window.addEventListener("resize", () => applyScale());
+    });
+    attempt("chat keyboard", guardChatKeyboard);
+    attempt("hooks", () => this.#registerHooks());
+    attempt("map buttons", () => this.#renderFabs());
     this.setView("map");
-    this.#updateTurnPanel();
+    attempt("turn panel", () => this.#updateTurnPanel());
     this.ready = true;
     this.#firstRunTip();
   }
