@@ -35,6 +35,8 @@ export class CanvasTouch {
     this.drawing = null;
     this.onToolChange = null;      // set by the shell to refresh its buttons
     this.onOpenSheet = null;       // set by the shell: open the mobile sheet for an actor
+    this.onTokenMenu = null;       // set by the shell: quick panel for a token (long press)
+    this.pendingMove = null;       // tap-to-move preview waiting for confirmation
 
     const handler = e => this.#handle(e);
     for (const type of ["pointerdown", "pointermove", "pointerup", "pointercancel"]) {
@@ -61,6 +63,7 @@ export class CanvasTouch {
   }
 
   setTool(tool) {
+    this.cancelMove();
     this.tool = this.tool === tool ? null : tool;
     this.#clearMeasure();
     this.onToolChange?.();
@@ -315,8 +318,9 @@ export class CanvasTouch {
     this.#emit("pointerup", this.down.p, { button: 0, buttons: 0 }); // finish as a click (selects it)
     this.mode = "consumed";
     setTimeout(() => {
-      if (token.isOwner) canvas.tokens.hud?.bind?.(token);
-      else token.setTarget(!token.isTargeted, { releaseOthers: false });
+      if (!token.isOwner) token.setTarget(!token.isTargeted, { releaseOthers: false });
+      else if (this.onTokenMenu) this.onTokenMenu(token);
+      else canvas.tokens.hud?.bind?.(token);
     }, 60);
   }
 
@@ -341,8 +345,77 @@ export class CanvasTouch {
   async #tapEmpty(pt) {
     const world = this.#toWorld(pt);
     const mine = canvas.tokens.controlled.filter(tk => tk.isOwner);
-    if (this.tapMove && mine.length === 1) return moveTokenTo(mine[0], world);
+    if (this.tapMove && mine.length === 1) {
+      if (setting("moveConfirm") === false) return moveTokenTo(mine[0], world);
+      return this.#previewMove(mine[0], world);
+    }
+    this.cancelMove();
     canvas.tokens.releaseAll();
+  }
+
+  /* -------------------------------------------- */
+  /*  Tap to move, with a preview to confirm      */
+  /* -------------------------------------------- */
+
+  /** First tap: show the path and the distance. Tapping the same spot again (or "Move") confirms. */
+  #previewMove(token, world) {
+    const plan = planMove(token, world);
+    const same = this.pendingMove?.token === token
+      && Math.hypot(this.pendingMove.dest.x - plan.dest.x, this.pendingMove.dest.y - plan.dest.y) < 1;
+    if (same) return this.confirmMove();
+    if (plan.blocked) {
+      this.cancelMove();
+      vibrate([30, 40, 30]);
+      ui.notifications.warn(t("Map.Blocked"));
+      return;
+    }
+    vibrate(8);
+    this.pendingMove = { token, ...plan };
+    this.#drawMeasure(token.center, plan.center);
+    clearTimeout(this.drawingTimer); // keep the preview until confirmed or cancelled
+    this.#moveBar().show(formatDistance(plan.distance));
+  }
+
+  async confirmMove() {
+    const pending = this.pendingMove;
+    this.cancelMove();
+    if (!pending) return;
+    if (!pending.token.document?.parent) return; // token was deleted meanwhile
+    await executeMove(pending.token, pending.dest);
+  }
+
+  cancelMove() {
+    if (!this.pendingMove) return;
+    this.pendingMove = null;
+    this.#clearDrawing();
+    this.#moveBar().hide();
+  }
+
+  #moveBar() {
+    if (!this.moveBarApi) {
+      const el = document.createElement("div");
+      el.id = "rm-move-confirm";
+      el.hidden = true;
+      el.innerHTML = `
+        <i class="fa-solid fa-shoe-prints"></i>
+        <span class="rm-move-text"></span>
+        <button type="button" class="rm-btn" data-action="cancel" aria-label="${t("Map.MoveCancel")}"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="rm-btn primary" data-action="confirm"><i class="fa-solid fa-check"></i> ${t("Map.MoveConfirm")}</button>`;
+      el.addEventListener("click", ev => {
+        const action = ev.target.closest("[data-action]")?.dataset.action;
+        if (action === "confirm") safely(() => this.confirmMove());
+        else if (action === "cancel") this.cancelMove();
+      });
+      document.body.append(el);
+      this.moveBarApi = {
+        show: text => {
+          el.querySelector(".rm-move-text").textContent = text ? t("Map.MoveTo", { distance: text }) : t("Map.MoveHere");
+          el.hidden = false;
+        },
+        hide: () => { el.hidden = true; }
+      };
+    }
+    return this.moveBarApi;
   }
 
   async #toolTap(pt) {
@@ -430,20 +503,29 @@ function isBlocked(token, dest) {
   return false;
 }
 
-/** Move a token so that its center lands on `world`, snapped to the grid, respecting walls. */
-export async function moveTokenTo(token, world) {
-  if (game.paused && !game.user.isGM) {
-    ui.notifications.warn(game.i18n.localize("GAME.PausedWarning"));
-    return;
-  }
+/** Where a token would go if moved to `world`: snapped position, center, distance and whether a wall blocks it. */
+export function planMove(token, world) {
   let dest = { x: world.x - token.w / 2, y: world.y - token.h / 2 };
   try {
     if (typeof token.getSnappedPosition === "function") dest = token.getSnappedPosition(dest);
   } catch { /* keep the raw position */ }
+  const center = { x: dest.x + token.w / 2, y: dest.y + token.h / 2 };
+  let distance = null;
+  try { distance = canvas.grid.measurePath([token.center, center]).distance; }
+  catch { distance = canvas.grid.measureDistance?.(token.center, center) ?? null; }
+  return { dest, center, distance, blocked: isBlocked(token, dest) };
+}
 
-  if (isBlocked(token, dest)) {
-    vibrate([30, 40, 30]);
-    ui.notifications.warn(t("Map.Blocked"));
+export function formatDistance(distance) {
+  if (distance === null || distance === undefined) return "";
+  const units = canvas.grid.units || canvas.scene?.grid?.units || "";
+  return `${Math.round(Number(distance) * 10) / 10} ${units}`.trim();
+}
+
+/** Move a token to a planned position. */
+export async function executeMove(token, dest) {
+  if (game.paused && !game.user.isGM) {
+    ui.notifications.warn(game.i18n.localize("GAME.PausedWarning"));
     return;
   }
   vibrate();
@@ -456,4 +538,15 @@ export async function moveTokenTo(token, world) {
     }
   }
   return doc.update({ x: dest.x, y: dest.y });
+}
+
+/** Move a token so that its center lands on `world`, snapped to the grid, respecting walls. */
+export async function moveTokenTo(token, world) {
+  const plan = planMove(token, world);
+  if (plan.blocked) {
+    vibrate([30, 40, 30]);
+    ui.notifications.warn(t("Map.Blocked"));
+    return;
+  }
+  return executeMove(token, plan.dest);
 }

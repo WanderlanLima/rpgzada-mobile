@@ -57,6 +57,33 @@ export function registerSettings() {
     default: false
   });
 
+  game.settings.register(MODULE_ID, "keepAwake", {
+    name: "RM.Settings.KeepAwake.Name",
+    hint: "RM.Settings.KeepAwake.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+
+  game.settings.register(MODULE_ID, "moveConfirm", {
+    name: "RM.Settings.MoveConfirm.Name",
+    hint: "RM.Settings.MoveConfirm.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+
+  game.settings.register(MODULE_ID, "alerts", {
+    name: "RM.Settings.Alerts.Name",
+    hint: "RM.Settings.Alerts.Hint",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true
+  });
+
   game.settings.register(MODULE_ID, "haptics", {
     name: "RM.Settings.Haptics.Name",
     scope: "client",

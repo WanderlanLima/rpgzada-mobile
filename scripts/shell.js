@@ -1,6 +1,10 @@
 import { MODULE_ID, t, esc, vibrate, setting, safely } from "./util.js";
 import { MobileSheet } from "./sheet.js";
 import { ADJUST, applyScale, guardChatKeyboard, autoScale, adjustment, stepAdjustment } from "./screen-fit.js";
+import { TokenPanel } from "./token-panel.js";
+import { initKeepAwake, initReconnect, isScreenKeptAwake } from "./session.js";
+import { initImageViewer } from "./image-viewer.js";
+import { buildReport, copyReport, issueUrl } from "./diagnostics.js";
 
 /** Foundry sidebar tabs reachable from the "More" menu: [tab, icon]. */
 const SIDEBAR_TABS = [
@@ -68,10 +72,15 @@ class MobileShell {
     document.getElementById("rm-more").addEventListener("click", ev => this.#onMore(ev));
     document.getElementById("rm-fabs").addEventListener("click", ev => this.#onFab(ev));
 
+    this.tokenPanel = new TokenPanel({ openSheet: actor => this.openSheet(actor) });
     if (this.touch) {
       this.touch.onToolChange = () => this.#renderFabs();
       this.touch.onOpenSheet = actor => this.openSheet(actor);
+      this.touch.onTokenMenu = token => this.tokenPanel.open(token);
     }
+    initKeepAwake();
+    initReconnect();
+    initImageViewer();
 
     this.#markSidebarAncestors();
     applyScale();
@@ -81,6 +90,7 @@ class MobileShell {
     this.#registerHooks();
     this.#renderFabs();
     this.setView("map");
+    this.#updateTurnPanel();
     this.ready = true;
     this.#firstRunTip();
   }
@@ -98,7 +108,11 @@ class MobileShell {
     const navKey = view === "sidebar" ? (["chat", "combat"].includes(tab) ? tab : "more") : view;
     for (const b of document.querySelectorAll("#rm-nav button")) b.classList.toggle("active", b.dataset.view === navKey);
 
-    if (view !== "map") canvas?.tokens?.hud?.close?.();
+    if (view !== "map") {
+      canvas?.tokens?.hud?.close?.();
+      this.tokenPanel?.close();
+      this.touch?.cancelMove();
+    }
     if (view === "sheet") this.sheet.render();
     if (view === "more") {
       this.morePage = "main";
@@ -226,6 +240,7 @@ class MobileShell {
 
   #renderMore() {
     if (this.morePage === "graphics") return this.#renderGraphics();
+    if (this.morePage === "diag") return this.#renderDiagnostics();
     const el = document.getElementById("rm-more");
     const tabs = SIDEBAR_TABS.filter(([id]) => ui[id] && (id !== "scenes" || game.user.isGM));
     const tile = (action, icon, label, extra = "", on = false) => `
@@ -259,6 +274,10 @@ class MobileShell {
         ${tile("install", "fa-solid fa-mobile-screen-button", t("More.Install"))}
         ${tile("quickroll", "fa-solid fa-forward-fast", t("More.QuickRoll"), "", !!setting("quickRoll"))}
         ${tile("haptics", "fa-solid fa-hand-pointer", t("More.Haptics"), "", setting("haptics") !== false)}
+        ${tile("keepawake", "fa-solid fa-sun", t("More.KeepAwake"), "", setting("keepAwake") !== false)}
+        ${tile("moveconfirm", "fa-solid fa-route", t("More.MoveConfirm"), "", setting("moveConfirm") !== false)}
+        ${tile("alerts", "fa-solid fa-bell", t("More.Alerts"), "", setting("alerts") !== false)}
+        ${tile("diag", "fa-solid fa-stethoscope", t("Diag.Title"))}
         ${tile("desktop", "fa-solid fa-desktop", t("More.Desktop"))}
       </div>
       <div class="rm-tiles">
@@ -305,6 +324,23 @@ class MobileShell {
         this.gfxDraft.sharp = !this.gfxDraft.sharp;
         return this.#renderMore();
       case "gfx-apply": return safely(() => this.#applyGraphics());
+      case "keepawake":
+      case "moveconfirm":
+      case "alerts": {
+        const key = { keepawake: "keepAwake", moveconfirm: "moveConfirm", alerts: "alerts" }[btn.dataset.action];
+        return game.settings.set(MODULE_ID, key, setting(key) === false).then(() => {
+          if (key === "keepAwake" && setting(key)) initKeepAwake();
+          if (key === "moveConfirm") this.touch?.cancelMove();
+          this.#renderMore();
+        });
+      }
+      case "diag":
+        this.morePage = "diag";
+        return this.#renderMore();
+      case "diag-copy":
+        return copyReport(buildReport()).then(ok => ui.notifications[ok ? "info" : "warn"](t(ok ? "Diag.Copied" : "Diag.CopyFailed")));
+      case "diag-issue":
+        return window.open(issueUrl(buildReport()), "_blank", "noopener");
       case "scale-up":
       case "scale-down":
       case "scale-reset": {
@@ -372,6 +408,22 @@ class MobileShell {
       </button>
       <button class="rm-btn primary wide rm-apply" data-action="gfx-apply" ${changed ? "" : "disabled"}>
         <i class="fa-solid fa-rotate"></i> ${t("Gfx.Apply")}</button>`;
+  }
+
+  #renderDiagnostics() {
+    const el = document.getElementById("rm-more");
+    el.innerHTML = `
+      <div class="rm-page-head">
+        <button class="rm-icon-btn" data-action="back" aria-label="${t("Gfx.Back")}"><i class="fa-solid fa-arrow-left"></i></button>
+        <h2>${t("Diag.Title")}</h2>
+      </div>
+      <p class="rm-muted">${t("Diag.Intro")}</p>
+      <div class="rm-grid2">
+        <button class="rm-btn primary" data-action="diag-copy"><i class="fa-solid fa-copy"></i> ${t("Diag.Copy")}</button>
+        <button class="rm-btn" data-action="diag-issue"><i class="fa-brands fa-github"></i> ${t("Diag.Issue")}</button>
+      </div>
+      <p class="rm-muted rm-small-text">${t("Diag.Screen", { state: t(isScreenKeptAwake() ? "Diag.On" : "Diag.Off") })}</p>
+      <pre class="rm-report">${esc(buildReport())}</pre>`;
   }
 
   async #applyGraphics() {
@@ -444,6 +496,7 @@ class MobileShell {
       if (!msg?.visible) return;
       if (this.view === "sidebar" && this.tab === "chat") return;
       this.#setBadge("chat", this.badges.chat + 1);
+      if (this.#isWhisperToMe(msg)) return this.#whisperToast(msg);
       if (!diceSoNice || !msg.rolls?.length) this.#rollToast(msg);
     };
     Hooks.on("createChatMessage", onMessage);
@@ -455,13 +508,15 @@ class MobileShell {
     }
 
     Hooks.on("updateCombat", (combat, changed) => {
+      this.#updateTurnPanel();
       if (!("turn" in changed || "round" in changed) || !combat.started) return;
-      const c = combat.combatant;
-      if (!c || game.user.isGM || !c.actor?.isOwner) return;
+      if (!this.#isMyTurn(combat)) return;
       vibrate([80, 60, 80]);
-      ui.notifications.info(t("Combat.YourTurn", { name: c.name }));
       if (!(this.view === "sidebar" && this.tab === "combat")) this.#setBadge("combat", true);
     });
+    for (const hook of ["createCombat", "deleteCombat", "combatStart", "updateCombatant", "deleteCombatant"]) {
+      Hooks.on(hook, () => this.#updateTurnPanel());
+    }
 
     Hooks.on("controlToken", (token, controlled) => {
       if (controlled && token.actor?.isOwner) this.sheet.setActor(token.actor, { render: this.view === "sheet" });
@@ -470,8 +525,11 @@ class MobileShell {
     // A new scene: forget a half-finished measurement or target mode
     Hooks.on("canvasReady", () => {
       if (this.touch?.tool) this.touch.setTool(this.touch.tool);
+      this.touch?.cancelMove();
       this.#renderFabs();
+      this.#watchPings();
     });
+    this.#watchPings();
   }
 
   /** A small card with the result of a roll, so it can be seen without opening the chat. */
@@ -487,6 +545,18 @@ class MobileShell {
     const flavor = strip(msg.flavor) || msg.rolls.map(r => r.formula).filter(Boolean).join(" + ");
     const who = msg.alias ?? msg.speaker?.alias ?? msg.author?.name ?? "";
 
+    this.#toast({
+      icon: "fa-solid fa-dice-d20",
+      title: who,
+      text: flavor,
+      value: totals.length ? totals.join(" · ") : "?",
+      onClick: () => this.openSidebar("chat")
+    });
+    vibrate(20);
+  }
+
+  /** The card at the top of the screen (rolls, whispers, pings). */
+  #toast({ icon, title, text, value = "", onClick, duration = 6000 }) {
     let el = document.getElementById("rm-roll-toast");
     if (!el) {
       el = document.createElement("button");
@@ -494,18 +564,109 @@ class MobileShell {
       el.type = "button";
       el.addEventListener("click", () => {
         el.classList.remove("show");
-        this.openSidebar("chat");
+        this.toastClick?.();
+      });
+      document.body.append(el);
+    }
+    this.toastClick = onClick;
+    el.innerHTML = `
+      <i class="${icon}"></i>
+      <span class="rm-roll-text"><b>${esc(title)}</b><small>${esc(String(text ?? "").slice(0, 90))}</small></span>
+      ${value !== "" ? `<span class="rm-roll-total">${esc(value)}</span>` : ""}`;
+    el.classList.add("show");
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => el.classList.remove("show"), duration);
+  }
+
+  /* -------------------------------------------- */
+  /*  Alerts: whispers and pings                  */
+  /* -------------------------------------------- */
+
+  #isWhisperToMe(msg) {
+    const authorId = msg.author?.id ?? msg.user?.id ?? msg.author;
+    return (msg.whisper?.length ?? 0) > 0 && msg.whisper.includes(game.user.id) && authorId !== game.user.id;
+  }
+
+  #whisperToast(msg) {
+    if (setting("alerts") === false) return;
+    const div = document.createElement("div");
+    div.innerHTML = msg.content ?? "";
+    const from = msg.author?.name ?? msg.alias ?? "";
+    vibrate([40, 50, 40]);
+    this.#toast({
+      icon: "fa-solid fa-envelope",
+      title: t("Alerts.Whisper", { name: from }),
+      text: div.textContent.replace(/\s+/g, " ").trim(),
+      onClick: () => this.openSidebar("chat"),
+      duration: 8000
+    });
+  }
+
+  /** Vibrate when someone pings the map; a GM ping also shows a card that takes you there. */
+  #watchPings() {
+    const controls = canvas?.controls;
+    if (!controls || controls._rmPingWatched || typeof controls.handlePing !== "function") return;
+    controls._rmPingWatched = true;
+    const original = controls.handlePing;
+    controls.handlePing = (user, position, options = {}) => {
+      try {
+        if (user && user.id !== game.user.id && setting("alerts") !== false) {
+          vibrate(user.isGM ? [60, 40, 60] : 25);
+          if (user.isGM && position) {
+            this.#toast({
+              icon: "fa-solid fa-location-crosshairs",
+              title: t("Alerts.Ping", { name: user.name }),
+              text: t("Alerts.PingHint"),
+              onClick: () => {
+                this.setView("map");
+                canvas.animatePan({ x: position.x, y: position.y, duration: 300 });
+              }
+            });
+          }
+        }
+      } catch (err) { console.warn("rpgzada-mobile | ping alert", err); }
+      return original.call(controls, user, position, options);
+    };
+  }
+
+  /* -------------------------------------------- */
+  /*  "Your turn" panel                           */
+  /* -------------------------------------------- */
+
+  #isMyTurn(combat) {
+    const c = combat?.started ? combat.combatant : null;
+    return !!c && !game.user.isGM && !!(c.isOwner ?? c.actor?.isOwner);
+  }
+
+  #updateTurnPanel() {
+    const combat = game.combat;
+    let el = document.getElementById("rm-turn");
+    if (!this.#isMyTurn(combat)) {
+      if (el) el.hidden = true;
+      document.body.classList.remove("rm-my-turn");
+      return;
+    }
+    if (!el) {
+      el = document.createElement("section");
+      el.id = "rm-turn";
+      el.addEventListener("click", ev => {
+        const action = ev.target.closest("[data-action]")?.dataset.action;
+        if (action === "end") {
+          vibrate(15);
+          safely(() => game.combat?.nextTurn());
+        } else if (action === "tracker") {
+          this.openSidebar("combat");
+        }
       });
       document.body.append(el);
     }
     el.innerHTML = `
-      <i class="fa-solid fa-dice-d20"></i>
-      <span class="rm-roll-text"><b>${esc(who)}</b><small>${esc(flavor.slice(0, 90))}</small></span>
-      <span class="rm-roll-total">${totals.length ? totals.map(n => esc(n)).join(" · ") : "?"}</span>`;
-    el.classList.add("show");
-    vibrate(20);
-    clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => el.classList.remove("show"), 6000);
+      <i class="fa-solid fa-hourglass-half"></i>
+      <span class="rm-turn-text"><b>${t("Combat.YourTurnTitle")}</b><small>${esc(combat.combatant.name)} · ${t("Combat.Round", { round: combat.round })}</small></span>
+      <button type="button" class="rm-btn" data-action="tracker" aria-label="${t("Nav.combat")}"><i class="fa-solid fa-list-ol"></i></button>
+      <button type="button" class="rm-btn primary" data-action="end"><i class="fa-solid fa-forward-step"></i> ${t("Combat.EndTurn")}</button>`;
+    el.hidden = false;
+    document.body.classList.add("rm-my-turn");
   }
 
   #firstRunTip() {

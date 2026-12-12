@@ -47,7 +47,8 @@ globalThis.PIXI = { Point: PIXIPoint, Graphics: class { beginFill() { return thi
 
 class TokenMock {
   constructor(id, x, y, owner, actor) { this.id = id; this.x = x; this.y = y; this.w = 100; this.h = 100; this.isOwner = owner; this.actor = actor; this.visible = true; this.isTargeted = false; this.parent = null;
-    this.document = { sort: 0, move: async (wp, o) => { log("move", id, wp[0].x, wp[0].y, o.method); this.x = wp[0].x; this.y = wp[0].y; }, update: async d => log("update", id, d.x, d.y) }; }
+    this.name = id;
+    this.document = { sort: 0, parent: {}, texture: { src: `${id}.webp` }, getBarAttribute: bar => bar === "bar1" ? { type: "bar", attribute: "attributes.hp", value: 16, max: 31 } : null, move: async (wp, o) => { log("move", id, wp[0].x, wp[0].y, o.method); this.x = wp[0].x; this.y = wp[0].y; }, update: async d => log("update", id, d.x, d.y) }; }
   get center() { return { x: this.x + 50, y: this.y + 50 }; }
   get bounds() { return { contains: (px, py) => px >= this.x && px < this.x + 100 && py >= this.y && py < this.y + 100 }; }
   getSnappedPosition(p) { return { x: Math.round(p.x / 100) * 100, y: Math.round(p.y / 100) * 100 }; }
@@ -81,6 +82,7 @@ const actor = {
   sheet: { render: () => log("fullsheet") },
   update: async d => { log("actorUpdate", JSON.stringify(d)); foundry.utils.mergeObject?.(actor, d); },
   toggleStatusEffect: async id => log("status", id),
+  modifyTokenAttribute: async (attr, v, delta, bar) => log("bar", attr, v, delta, bar),
   rollAbilityCheck: async (c, d) => log("check", c.ability, d.configure),
   rollSavingThrow: async (c, d) => log("save", c.ability, d.configure),
   rollSkill: async (c, d) => log("skill", c.skill, d.configure),
@@ -123,9 +125,13 @@ const i18n = {
 globalThis.game = {
   i18n, paused: false, world: { title: "Mesa" }, release: { generation: 13 },
   system: { id: "dnd5e", version: "5.1.2" },
-  user: { isGM: false, name: "Ana", character: actor, targets: new Set() },
+  user: { id: "u1", isGM: false, name: "Ana", character: actor, targets: new Set() },
   actors: [actor],
-  modules: new Map([["rpgzada-mobile", {}]]),
+  modules: Object.assign(new Map([["rpgzada-mobile", { id: "rpgzada-mobile", version: "0.5.0", active: true }]]), {
+    filter(fn) { return [...this.values()].filter(fn); }
+  }),
+  version: "13.351",
+  socket: { connected: true, handlers: {}, on(ev, fn) { (this.handlers[ev] ??= []).push(fn); }, fire(ev) { (this.handlers[ev] ?? []).forEach(f => f()); } },
   settings: {
     register: (m, k, o) => settings.set(`${m}.${k}`, o.default),
     get: (m, k) => settings.get(`${m}.${k}`),
@@ -317,11 +323,30 @@ id = pid++;
 const dest = toScreen({ x: 1420, y: 1230 });
 touch("pointerdown", dest.x, dest.y, id); touch("pointerup", dest.x, dest.y, id);
 await flush();
+assert.ok(!calls.some(c => c.startsWith("move:")), "first tap only previews");
+const moveBar = document.getElementById("rm-move-confirm");
+assert.ok(!moveBar.hidden);
+assert.equal(moveBar.querySelector(".rm-move-text").textContent, "Mover 6.7 m");
+id = pid++;
+touch("pointerdown", dest.x + 5, dest.y + 5, id); touch("pointerup", dest.x + 5, dest.y + 5, id); // same cell again
+await flush();
 assert.ok(calls.includes("move:heroTok:1400:1200:api"), calls.join(" | "));
+assert.ok(moveBar.hidden, "bar gone after moving");
+// preview then the Move button
+const dest2 = toScreen({ x: 1620, y: 1230 });
+id = pid++; touch("pointerdown", dest2.x, dest2.y, id); touch("pointerup", dest2.x, dest2.y, id);
+await flush();
+moveBar.querySelector('[data-action="confirm"]').click(); await flush();
+assert.ok(calls.includes("move:heroTok:1600:1200:api"));
+// preview then cancel
+id = pid++; touch("pointerdown", dest2.x + 200, dest2.y, id); touch("pointerup", dest2.x + 200, dest2.y, id);
+await flush();
+moveBar.querySelector('[data-action="cancel"]').click();
+assert.ok(moveBar.hidden);
 // ... and not when tap-to-move is off
 document.querySelector('#rm-fabs [data-action="tapmove"]').click();
 id = pid++;
-touch("pointerdown", dest.x + 200, dest.y, id); touch("pointerup", dest.x + 200, dest.y, id);
+touch("pointerdown", dest.x - 300, dest.y + 100, id); touch("pointerup", dest.x - 300, dest.y + 100, id); // empty ground
 await flush();
 assert.ok(calls.includes("releaseAll"));
 assert.equal(settings.get("rpgzada-mobile.tapToMove"), "off");
@@ -334,11 +359,22 @@ const gobScreen = toScreen(goblin.center);
 id = pid++;
 touch("pointerdown", gobScreen.x, gobScreen.y, id); await new Promise(r => setTimeout(r, 700)); touch("pointerup", gobScreen.x, gobScreen.y, id);
 assert.ok(calls.includes("target:gob:true"), calls.join(" | "));
-// my token: HUD
+// my token: quick panel (bars, conditions, HUD)
 const hs = toScreen(hero.center);
 id = pid++;
 touch("pointerdown", hs.x, hs.y, id); await new Promise(r => setTimeout(r, 700)); touch("pointerup", hs.x, hs.y, id);
+const panel = document.getElementById("rm-token-panel");
+assert.ok(!panel.hidden, "quick panel open");
+assert.equal(panel.querySelector(".rm-bar-label").textContent, "HP");
+assert.equal(panel.querySelector(".rm-bar-value input").value, "16");
+panel.querySelector('[data-delta="-5"]').click(); await flush();
+assert.ok(calls.includes("bar:attributes.hp:-5:true:true"), calls.join(" | "));
+const hpInput = panel.querySelector(".rm-bar-value input"); hpInput.value = "20";
+hpInput.dispatchEvent(new w.Event("change", { bubbles: true })); await flush();
+assert.ok(calls.includes("bar:attributes.hp:20:false:true"));
+panel.querySelector('[data-action="hud"]').click();
 assert.ok(calls.includes("hud:heroTok"));
+assert.ok(panel.hidden);
 
 // 6) a second finger during a token drag cancels it (right-click) and releases at the start
 let ctx = 0; board.addEventListener("contextmenu", () => ctx++);
@@ -428,9 +464,57 @@ assert.equal(more.querySelector(".rm-scale-value b").textContent, "110%");
 more.querySelector('[data-action="scale-reset"]').click(); await flush();
 assert.equal(css.getPropertyValue("--rm-zoom"), "0.85");
 
-/* ---- combat turn alert ---- */
-Hooks.call("updateCombat", { started: true, combatant: { name: "Lia", actor } }, { turn: 2 });
-assert.ok(notes.some(n => n[1] === "É a sua vez: Lia!"));
+/* ---- "your turn" panel ---- */
+game.combat = { started: true, round: 3, combatant: { name: "Lia", actor, isOwner: true }, nextTurn: async () => log("nextTurn") };
+Hooks.call("updateCombat", game.combat, { turn: 2 });
+const turn = document.getElementById("rm-turn");
+assert.ok(turn && !turn.hidden);
+assert.match(turn.textContent, /Sua vez!/);
+assert.match(turn.textContent, /Rodada 3/);
+turn.querySelector('[data-action="end"]').click(); await flush();
+assert.ok(calls.includes("nextTurn"));
+game.combat.combatant = { name: "Goblin", isOwner: false };
+Hooks.call("updateCombat", game.combat, { turn: 3 });
+assert.ok(turn.hidden, "hidden on someone else's turn");
+
+/* ---- whisper alert ---- */
+nav("map");
+Hooks.call("createChatMessage", { visible: true, whisper: ["u1"], author: { id: "gm", name: "Mestre" }, content: "<p>Você ouve passos…</p>", rolls: [] });
+const card = document.getElementById("rm-roll-toast");
+assert.equal(card.querySelector("b").textContent, "Mensagem privada de Mestre");
+assert.equal(card.querySelector("small").textContent, "Você ouve passos…");
+
+/* ---- image viewer ---- */
+Hooks.call("renderImagePopout", { options: { src: "worlds/x/mapa.webp", window: { title: "Mapa da cidade" } }, close: () => log("popout-closed") });
+await flush();
+const viewer = document.getElementById("rm-viewer");
+assert.ok(viewer && !viewer.hidden);
+assert.match(viewer.querySelector("img").src, /mapa\.webp$/);
+assert.equal(viewer.querySelector(".rm-viewer-title").textContent, "Mapa da cidade");
+assert.ok(calls.includes("popout-closed"), "Foundry's small popout is closed");
+viewer.querySelector('[data-action="close"]').click();
+assert.ok(viewer.hidden);
+
+/* ---- reconnecting ---- */
+game.socket.fire("disconnect");
+await new Promise(r => setTimeout(r, 1700));
+assert.ok(!document.getElementById("rm-reconnect").hidden, "overlay after a real drop");
+game.socket.fire("connect");
+assert.ok(document.getElementById("rm-reconnect").hidden);
+
+/* ---- diagnostics ---- */
+nav("more");
+document.querySelector('#rm-more [data-action="diag"]').click();
+const report = document.querySelector("#rm-more .rm-report").textContent;
+assert.match(report, /Foundry: 13\.351/);
+assert.match(report, /Sistema: dnd5e 5\.1\.2/);
+assert.ok(!report.includes("mesa.example") && !report.includes("Mesa"), "no server address or world name");
+console.error(new Error("falha de teste em https://mesa.example/x"));
+document.querySelector('#rm-more [data-action="back"]').click();
+document.querySelector('#rm-more [data-action="diag"]').click();
+const report2 = document.querySelector("#rm-more .rm-report").textContent;
+assert.match(report2, /falha de teste/);
+assert.ok(!report2.includes("mesa.example"), "host stripped from errors");
 
 /* ---- HTML long-press: context menu and drag & drop ---- */
 const T = (type, el, x, y) => { const e = new w.Event(type, { bubbles: true, cancelable: true }); const pt = { clientX: x, clientY: y, target: el }; e.touches = type === "touchend" ? [] : [pt]; el.dispatchEvent(e); return e; };
@@ -507,9 +591,19 @@ assert.ok(document.querySelector("#rm-sheet > .rm-sheet-body"), "content column"
 if (process.env.SNAP) {
   const css = ["mobile.css", "gate.css"].map(f => fs.readFileSync(path.join(ROOT, "styles", f), "utf8")).join("\n");
   document.getElementById("rm-gate")?.setAttribute("hidden", "");
-  for (const view of ["sheet", "more", "map", "graphics"]) {
-    nav(view === "graphics" ? "more" : view);
+  for (const view of ["sheet", "more", "map", "graphics", "panels", "diag"]) {
+    nav(view === "graphics" || view === "diag" ? "more" : view === "panels" ? "map" : view);
     if (view === "graphics") document.querySelector('#rm-more [data-action="graphics"]').click();
+    if (view === "diag") document.querySelector('#rm-more [data-action="diag"]').click();
+    if (view === "panels") {
+      game.combat.combatant = { name: "Lia", actor, isOwner: true };
+      Hooks.call("updateCombat", game.combat, { turn: 1 });
+      api.state.canvasTouch.tapMove = true;
+      hero._controlled = true;
+      const p1 = toScreen({ x: 900, y: 1300 });
+      touch("pointerdown", p1.x, p1.y, 999); touch("pointerup", p1.x, p1.y, 999);
+      api.shell.tokenPanel.open(hero);
+    }
     await new Promise(r => setTimeout(r, 100));
     const page = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
       <link rel="stylesheet" href="/fa/package/css/all.min.css">

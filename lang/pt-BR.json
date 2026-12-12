@@ -26,6 +26,18 @@
       "UiScale": {
         "Name": "Escala dos menus",
         "Hint": "Ajuste manual, aplicado por cima da adaptação automática à tela (1 = sem ajuste). Também muda em Mais → Escala dos menus."
+      },
+      "KeepAwake": {
+        "Name": "Manter a tela ligada",
+        "Hint": "A tela do celular não apaga enquanto o jogo está aberto."
+      },
+      "MoveConfirm": {
+        "Name": "Confirmar o movimento ao tocar no mapa",
+        "Hint": "O primeiro toque mostra o caminho e a distância; o segundo toque (ou o botão Mover) confirma."
+      },
+      "Alerts": {
+        "Name": "Avisos de ping e mensagem privada",
+        "Hint": "Vibra e mostra um aviso quando alguém marca o mapa ou te manda uma mensagem privada."
       }
     },
     "Nav": {
@@ -62,7 +74,11 @@
       "TapMoveOn": "Tocar no mapa move o token selecionado.",
       "TapMoveOff": "Tocar no mapa não move mais o token.",
       "NoToken": "Você não tem um token nesta cena.",
-      "Blocked": "Caminho bloqueado por uma parede."
+      "Blocked": "Caminho bloqueado por uma parede.",
+      "MoveTo": "Mover {distance}",
+      "MoveHere": "Mover para cá",
+      "MoveConfirm": "Mover",
+      "MoveCancel": "Cancelar"
     },
     "Sheet": {
       "Tab": {
@@ -128,7 +144,10 @@
       "Haptics": "Vibração",
       "Desktop": "Interface de computador",
       "DesktopConfirm": "Voltar para a interface normal do Foundry neste aparelho? Para reativar: Configurações → Configurar opções → RPGzada Mobile.",
-      "Logout": "Sair"
+      "Logout": "Sair",
+      "KeepAwake": "Tela sempre ligada",
+      "MoveConfirm": "Confirmar movimento",
+      "Alerts": "Avisos"
     },
     "Install": {
       "Title": "Instalar como app",
@@ -138,7 +157,9 @@
       "OpenLogin": "Abrir a tela de entrada do celular"
     },
     "Combat": {
-      "YourTurn": "É a sua vez: {name}!"
+      "YourTurnTitle": "Sua vez!",
+      "Round": "Rodada {round}",
+      "EndTurn": "Encerrar turno"
     },
     "Tip": {
       "Gestures": "Celular: arraste o mapa com um dedo, pinça para zoom, toque no chão para mover seu token, toque duas vezes no token para abrir a ficha e pressione e segure para o menu (clique direito)."
@@ -182,6 +203,34 @@
       "SharpHint": "Desenha o mapa na resolução real do celular: imagens bem mais nítidas, porém mais pesado.",
       "Apply": "Aplicar e recarregar",
       "Applied": "Qualidade gráfica alterada. Recarregando…"
+    },
+    "Alerts": {
+      "Whisper": "Mensagem privada de {name}",
+      "Ping": "{name} marcou o mapa",
+      "PingHint": "Toque para ver onde"
+    },
+    "Session": {
+      "Reconnecting": "Reconectando…",
+      "ReconnectingHint": "A conexão com a mesa caiu. Se demorar, a página recarrega sozinha.",
+      "ReloadNow": "Recarregar agora"
+    },
+    "Token": {
+      "Close": "Fechar",
+      "NoBars": "Este token não tem barras configuradas.",
+      "Sheet": "Ficha",
+      "Hud": "HUD completo",
+      "Target": "Alvo"
+    },
+    "Diag": {
+      "Title": "Diagnóstico",
+      "Intro": "Informações para resolver problemas: versões, aparelho, configurações e erros recentes. O endereço do servidor e o nome do mundo ficam de fora.",
+      "Copy": "Copiar",
+      "Issue": "Abrir issue no GitHub",
+      "Copied": "Diagnóstico copiado.",
+      "CopyFailed": "Não foi possível copiar. Selecione o texto e copie à mão.",
+      "Screen": "Tela sempre ligada: {state}",
+      "On": "ativa",
+      "Off": "inativa"
     }
   }
 }

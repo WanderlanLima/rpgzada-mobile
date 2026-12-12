@@ -34,6 +34,9 @@ O Foundry VTT foi feito para computador: no celular, os botões ficam minúsculo
 | 🔄 | **Tela cheia e paisagem**, com o layout pensado para o celular deitado |
 | 🚪 | **Tela de entrada própria**, com login por toque e acesso de administrador |
 | 📲 | **Instala como app**, em tela cheia e com ícone próprio |
+| ☀️ | **Tela sempre ligada** e **reconexão automática** quando a internet oscila |
+| 🖼️ | **Imagens em tela cheia** com pinça para dar zoom |
+| ❤️ | **Painel rápido do token**: PV, PM e condições sem abrir a ficha |
 | 🔓 | **Acesso a tudo do Foundry:** diário, compêndios, macros, configurações |
 
 ---
@@ -114,8 +117,8 @@ Ao abrir o jogo no navegador, aparece o cartão **Jogar em tela cheia**. Um toqu
 | 👆 **Arrastar** | No seu token | Move o token com a régua, respeitando as paredes |
 | 👆 **Tocar** | No seu token | Seleciona o token |
 | 👆👆 **Tocar duas vezes** | No seu token | Abre a ficha |
-| 👆 **Tocar** | No chão, com seu token selecionado | O token anda até lá |
-| ✋ **Segurar** | No seu token | Abre o HUD (condições, elevação…) |
+| 👆 **Tocar** | No chão, com seu token selecionado | Mostra o caminho e a distância. **Toque de novo** no mesmo lugar (ou em **Mover**) para andar |
+| ✋ **Segurar** | No seu token | Abre o **painel rápido** do token |
 | ✋ **Segurar** | Num inimigo | Marca ou desmarca como alvo 🎯 |
 | ✋ **Segurar** | No chão | Faz um ping para o grupo |
 | 👆 **Tocar** | Numa porta | Abre ou fecha a porta |
@@ -134,6 +137,16 @@ Ficam no canto direito do mapa:
 | 👣 | **Tocar para mover:** liga ou desliga o "tocar no chão para andar" (vem ligado para jogadores e desligado para o mestre) |
 | 🛠️ | **Ferramentas da cena:** mostra os controles completos do Foundry (paredes, luzes, templates, desenhos) |
 | ⌖ | **Centralizar:** leva a câmera até o seu token. Tocar de novo em 🗺️ **Mapa** na barra faz o mesmo |
+
+#### Painel rápido do token
+
+Segure o dedo num token seu (ou em qualquer token, se você for o mestre) para abrir o painel:
+
+- As **duas barras do token** (PV, PM… o que o sistema mostrar nas barras) com botões <kbd>−5</kbd> <kbd>−1</kbd> <kbd>+1</kbd> <kbd>+5</kbd>, ou toque no número para digitar o valor exato.
+- **Condições**: toque para ligar ou desligar.
+- Atalhos para a **ficha**, o **HUD completo** do Foundry e **marcar como alvo**.
+
+Funciona em qualquer sistema, inclusive Fabula Ultima e Tormenta20.
 
 ### 🪪 Ficha
 
@@ -174,7 +187,28 @@ Toda rolagem aparece num **cartão no topo da tela**, com quem rolou, o que foi 
 
 ### ⚔️ Combate
 
-É o rastreador de combate do Foundry, com botões maiores. Quando chega **a sua vez**, o celular **vibra**, aparece um aviso e a aba ganha um ponto vermelho.
+É o rastreador de combate do Foundry, com botões maiores. Quando chega **a sua vez**:
+
+- o celular **vibra** e a aba Combate ganha um ponto vermelho;
+- aparece o painel **Sua vez!** com a rodada e o botão **Encerrar turno**, em qualquer tela do jogo.
+
+### 🔔 Avisos
+
+- **Mensagem privada:** o celular vibra e mostra quem mandou e o começo da mensagem. Toque para abrir o chat.
+- **Ping no mapa:** vibra quando alguém marca o mapa. Se foi o mestre, aparece um aviso: toque para a câmera ir até o lugar.
+
+### 🖼️ Imagens em tela cheia
+
+Quando o mestre mostra uma imagem para todos, ou você toca numa imagem de um diário ou do chat, ela abre em **tela cheia**:
+
+- **pinça** para dar zoom e **arrastar** para mover;
+- **dois toques** para aproximar ou voltar;
+- <kbd>✕</kbd> para fechar.
+
+### ☀️ Tela ligada e reconexão
+
+- **Tela sempre ligada:** a tela do celular não apaga enquanto o jogo está aberto.
+- **Reconexão:** se a internet oscilar, aparece **Reconectando…** e o jogo volta sozinho. Se a conexão não voltar em uns 45 segundos, ou se o celular ficou bloqueado por muito tempo, a página recarrega sozinha. Você não precisa fazer login de novo.
 
 ### ☰ Mais
 
@@ -183,7 +217,7 @@ Toda rolagem aparece num **cartão no topo da tela**, com quem rolou, o que foi 
 | **Foundry** | Todas as abas da barra lateral: Atores, Itens, Diário, Tabelas, Cartas, Macros, Músicas, Compêndios, Configurações (e Cenas, para o mestre) |
 | **Mapa** | Ferramentas da cena, barra de macros e pausar/retomar o jogo (mestre) |
 | **Escala dos menus** | Botões <kbd>−</kbd> e <kbd>+</kbd> para aumentar ou diminuir todos os menus, e **Padrão** para voltar |
-| **Celular** | Qualidade gráfica, tela cheia, instalar como app, rolagem rápida, vibração e voltar à interface de computador |
+| **Celular** | Qualidade gráfica, tela cheia, instalar como app, rolagem rápida, vibração, tela sempre ligada, confirmar movimento, avisos, diagnóstico e voltar à interface de computador |
 | | **Sair** do jogo |
 
 ### 🚪 Tela de entrada
@@ -241,6 +275,9 @@ Em **⚙️ Game Settings → Configure Settings → RPGzada Mobile**. As config
 | **Forçar tela cheia e paisagem** | Ligado | Mostra o cartão de tela cheia e trava o celular deitado |
 | **Gestos de toque no mapa** | Ligado | Pinça, arrastar e segurar no mapa. Também funciona em tablets e notebooks com tela de toque |
 | **Escala dos menus** | 1 (sem ajuste) | Ajuste manual somado à adaptação automática à tela. Também muda em **Mais → Escala dos menus** |
+| **Manter a tela ligada** | Ligado | A tela não apaga durante o jogo |
+| **Confirmar o movimento ao tocar no mapa** | Ligado | Desligado, o token anda no primeiro toque |
+| **Avisos de ping e mensagem privada** | Ligado | Vibração e aviso ao receber ping ou mensagem privada |
 | **Rolagem rápida** | Desligado | Rola na hora, sem a janela de vantagem/desvantagem |
 | **Vibrar ao tocar** | Ligado | Resposta tátil nos botões (só no Android; o iPhone não permite) |
 
@@ -308,7 +345,7 @@ O Safari não deixa páginas da web ocuparem a tela inteira. **Instale como app*
 <details>
 <summary><b>Encontrei um problema</b></summary>
 
-Abra uma [issue](https://github.com/WanderlanLima/rpgzada-mobile/issues) contando o modelo do celular, o navegador e o que aconteceu. Um print ajuda muito.
+No jogo, abra **Mais → Diagnóstico** e toque em **Abrir issue no GitHub**: a issue já vem com as versões, o aparelho, as configurações e os erros recentes. O endereço do servidor e o nome do mundo ficam de fora. Conte o que aconteceu e, se puder, anexe um print.
 </details>
 
 ---
@@ -336,6 +373,10 @@ scripts/
   setup.js               abre /setup num frame do mesmo site e o adapta
   quiet.js               remove o aviso de 1024 × 768
   screen-fit.js          escala automática + manual, e teclado só ao tocar no chat
+  session.js             tela sempre ligada e reconexão
+  image-viewer.js        imagens em tela cheia com pinça
+  token-panel.js         painel rápido do token (barras e condições)
+  diagnostics.js         relatório de diagnóstico e captura de erros
 vendor/socket.io.min.js  cliente Socket.IO 4 (MIT) para a tela de entrada
 styles/mobile.css        visual do jogo (retrato e paisagem)
 styles/gate.css          cartão de tela cheia

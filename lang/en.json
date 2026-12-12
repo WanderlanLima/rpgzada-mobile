@@ -26,6 +26,18 @@
       "UiScale": {
         "Name": "Menu scale",
         "Hint": "Manual adjustment applied on top of the automatic screen fit (1 = none). Also in More → Menu scale."
+      },
+      "KeepAwake": {
+        "Name": "Keep the screen on",
+        "Hint": "The phone screen doesn't turn off while the game is open."
+      },
+      "MoveConfirm": {
+        "Name": "Confirm tap-to-move",
+        "Hint": "The first tap shows the path and distance; a second tap (or the Move button) confirms."
+      },
+      "Alerts": {
+        "Name": "Ping and whisper alerts",
+        "Hint": "Vibrates and shows a card when someone pings the map or whispers to you."
       }
     },
     "Nav": {
@@ -62,7 +74,11 @@
       "TapMoveOn": "Tapping the map moves the selected token.",
       "TapMoveOff": "Tapping the map no longer moves the token.",
       "NoToken": "You have no token in this scene.",
-      "Blocked": "The path is blocked by a wall."
+      "Blocked": "The path is blocked by a wall.",
+      "MoveTo": "Move {distance}",
+      "MoveHere": "Move here",
+      "MoveConfirm": "Move",
+      "MoveCancel": "Cancel"
     },
     "Sheet": {
       "Tab": {
@@ -128,7 +144,10 @@
       "Haptics": "Vibration",
       "Desktop": "Desktop interface",
       "DesktopConfirm": "Switch back to Foundry's normal interface on this device? To turn it back on: Settings → Configure Settings → RPGzada Mobile.",
-      "Logout": "Log out"
+      "Logout": "Log out",
+      "KeepAwake": "Keep screen on",
+      "MoveConfirm": "Confirm moves",
+      "Alerts": "Alerts"
     },
     "Install": {
       "Title": "Install as app",
@@ -138,7 +157,9 @@
       "OpenLogin": "Open the mobile entry page"
     },
     "Combat": {
-      "YourTurn": "It's your turn: {name}!"
+      "YourTurnTitle": "Your turn!",
+      "Round": "Round {round}",
+      "EndTurn": "End turn"
     },
     "Tip": {
       "Gestures": "Phone: drag the map with one finger, pinch to zoom, tap the ground to move your token, double-tap your token for its sheet, and press and hold for the menu (right-click)."
@@ -182,6 +203,34 @@
       "SharpHint": "Draws the map at the phone's real resolution: much sharper images, but heavier.",
       "Apply": "Apply and reload",
       "Applied": "Graphics quality changed. Reloading…"
+    },
+    "Alerts": {
+      "Whisper": "Whisper from {name}",
+      "Ping": "{name} pinged the map",
+      "PingHint": "Tap to see where"
+    },
+    "Session": {
+      "Reconnecting": "Reconnecting…",
+      "ReconnectingHint": "The connection to the table dropped. If it takes long, the page reloads by itself.",
+      "ReloadNow": "Reload now"
+    },
+    "Token": {
+      "Close": "Close",
+      "NoBars": "This token has no bars set up.",
+      "Sheet": "Sheet",
+      "Hud": "Full HUD",
+      "Target": "Target"
+    },
+    "Diag": {
+      "Title": "Diagnostics",
+      "Intro": "Information to solve problems: versions, device, settings and recent errors. The server address and the world name are left out.",
+      "Copy": "Copy",
+      "Issue": "Open a GitHub issue",
+      "Copied": "Diagnostics copied.",
+      "CopyFailed": "Couldn't copy. Select the text and copy it by hand.",
+      "Screen": "Keep screen on: {state}",
+      "On": "active",
+      "Off": "inactive"
     }
   }
 }

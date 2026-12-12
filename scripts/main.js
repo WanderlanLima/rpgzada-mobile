@@ -6,6 +6,9 @@ import { initTouchUI } from "./touch-ui.js";
 import { Shell } from "./shell.js";
 import { initFullscreenGate } from "./fullscreen.js";
 import { hideLowResolutionWarning } from "./quiet.js";
+import { captureErrors } from "./diagnostics.js";
+
+captureErrors(); // as early as possible, for the diagnostics page
 
 const state = {
   touch: false,       // the device has a touch screen
