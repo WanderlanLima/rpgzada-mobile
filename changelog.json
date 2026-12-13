@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.7.2",
+    "pt": [
+      "Correção: a janela de novidades podia sumir sozinha logo ao abrir."
+    ],
+    "en": [
+      "Fix: the news window could disappear right after opening."
+    ]
+  },
+  {
     "version": "0.7.1",
     "pt": [
       "O botão Sair agora leva à tela de entrada do celular, sem o aviso de 1024 × 768 do login normal do Foundry."

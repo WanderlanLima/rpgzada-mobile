@@ -5,11 +5,12 @@
  */
 export function isLowResolutionWarning(text) {
   const s = String(text ?? "");
-  return s.includes("1024") && s.includes("768");
+  return /1024\s*px/i.test(s) && /768\s*px/i.test(s);
 }
 
 function removeIfWarning(el) {
   if (!(el instanceof el.ownerDocument.defaultView.Element)) return;
+  if (el.closest('[id^="rm-"]')) return; // never touch the module's own windows (e.g. the news mentioning it)
   const candidates = el.matches(".notification") ? [el] : el.querySelectorAll(".notification");
   for (const c of candidates) {
     if (isLowResolutionWarning(c.textContent)) c.remove();

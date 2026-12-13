@@ -188,6 +188,10 @@ notifier.notify("O Foundry Virtual Tabletop requer uma janela utilizável com di
   const ok = document.createElement("li"); ok.className = "notification"; ok.textContent = "Bem-vindo"; box.append(ok);
   await new Promise(r => setTimeout(r, 10));
   assert.deepEqual([...box.children].map(e => e.textContent), ["Bem-vindo"], "warning removed from the page");
+  const own = document.createElement("div"); own.id = "rm-test-card"; own.textContent = "Sem o aviso de 1024px por 768px";
+  document.body.append(own); await new Promise(r => setTimeout(r, 10));
+  assert.ok(own.isConnected, "the module's own windows are never removed");
+  own.remove();
   box.remove();
 }
 assert.deepEqual(notes.filter(n => n[0] === "error").map(n => n[1]), ["Outro erro"]);
@@ -510,9 +514,10 @@ assert.equal(css.getPropertyValue("--rm-zoom"), "0.85");
 
   game.modules.get("rpgzada-mobile").version = manifest.version;
   game.i18n.lang = "pt-BR";
-  globalThis.fetch = async () => ({ ok: true, json: async () => changelog });
+  Object.defineProperty(globalThis, "fetch", { value: async () => ({ ok: true, json: async () => changelog }), configurable: true, writable: true });
   localStorage.removeItem("rpgzada-mobile.seenVersion");
   await wn.showWhatsNew();
+
   const news = document.getElementById("rm-news");
   assert.ok(news, "shown after an update");
   assert.equal(news.querySelector("h2").textContent, "Novidades!");
