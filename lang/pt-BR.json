@@ -162,7 +162,8 @@
       "EndTurn": "Encerrar turno"
     },
     "Tip": {
-      "Gestures": "Celular: arraste o mapa com um dedo, pinça para zoom, toque no chão para mover seu token, toque duas vezes no token para abrir a ficha e pressione e segure para o menu (clique direito)."
+      "Gestures": "Celular: arraste o mapa com um dedo, pinça para zoom, toque no chão para mover seu token, toque duas vezes no token para abrir a ficha e pressione e segure para o menu (clique direito).",
+      "V14Beta": "RPGzada Mobile: o suporte ao Foundry v14 está em beta. Se algo não funcionar, use Mais → Diagnóstico para relatar."
     },
     "Gate": {
       "FullTitle": "Tela cheia",

@@ -162,7 +162,8 @@
       "EndTurn": "End turn"
     },
     "Tip": {
-      "Gestures": "Phone: drag the map with one finger, pinch to zoom, tap the ground to move your token, double-tap your token for its sheet, and press and hold for the menu (right-click)."
+      "Gestures": "Phone: drag the map with one finger, pinch to zoom, tap the ground to move your token, double-tap your token for its sheet, and press and hold for the menu (right-click).",
+      "V14Beta": "RPGzada Mobile: Foundry v14 support is in beta. If something doesn't work, use More → Diagnostics to report it."
     },
     "Gate": {
       "FullTitle": "Full screen",

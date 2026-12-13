@@ -672,6 +672,15 @@ class MobileShell {
   }
 
   #firstRunTip() {
+    if ((game.release?.generation ?? 13) >= 14) {
+      try {
+        const betaKey = `${MODULE_ID}.v14BetaShown`;
+        if (!localStorage.getItem(betaKey)) {
+          localStorage.setItem(betaKey, "1");
+          ui.notifications.info(t("Tip.V14Beta"));
+        }
+      } catch { /* storage unavailable */ }
+    }
     const key = `${MODULE_ID}.tipShown`;
     try {
       if (localStorage.getItem(key)) return;

@@ -44,7 +44,7 @@ export function buildReport() {
     "## RPGzada Mobile — diagnóstico",
     "",
     `- Módulo: ${mod?.version ?? "?"}`,
-    `- Foundry: ${game.version ?? game.release?.version ?? "?"}`,
+    `- Foundry: ${game.version ?? game.release?.version ?? "?"}${(game.release?.generation ?? 13) >= 14 ? " (suporte em beta)" : ""}`,
     `- Sistema: ${game.system.id} ${game.system.version ?? ""}`,
     `- Papel: ${game.user.isGM ? "mestre" : "jogador"}`,
     "",

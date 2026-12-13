@@ -6,7 +6,8 @@
 
 **Jogue Foundry VTT pelo celular, com o mapa, a ficha e o chat na palma da mão.**
 
-[![Foundry v13 e v14](https://img.shields.io/badge/Foundry-v13%20%7C%20v14-ff6400?style=flat-square)](https://foundryvtt.com)
+[![Foundry v13](https://img.shields.io/badge/Foundry-v13-ff6400?style=flat-square)](https://foundryvtt.com)
+[![Foundry v14 beta](https://img.shields.io/badge/Foundry%20v14-beta-8a63d2?style=flat-square)](#-foundry-v14-beta)
 [![D&D 5e](https://img.shields.io/badge/Sistema-D%26D%205e-c0392b?style=flat-square)](https://github.com/foundryvtt/dnd5e)
 [![Versão](https://img.shields.io/github/v/release/WanderlanLima/rpgzada-mobile?style=flat-square&label=vers%C3%A3o&color=e0a33c)](https://github.com/WanderlanLima/rpgzada-mobile/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/WanderlanLima/rpgzada-mobile/total?style=flat-square&color=4cae63)](https://github.com/WanderlanLima/rpgzada-mobile/releases)
@@ -43,7 +44,7 @@ O Foundry VTT foi feito para computador: no celular, os botões ficam minúsculo
 
 ## 📥 Instalação
 
-> Só o **mestre** (quem administra o servidor) faz isso, uma vez. Funciona no **Foundry v13 e v14**.
+> Só o **mestre** (quem administra o servidor) faz isso, uma vez. Funciona no **Foundry v13**. O suporte ao **v14** está em [beta](#-foundry-v14-beta).
 
 1. Na tela inicial do Foundry, abra **Add-on Modules** e clique em **Install Module**.
 2. No campo **Manifest URL** (lá embaixo), cole:
@@ -292,6 +293,16 @@ Em **⚙️ Game Settings → Configure Settings → RPGzada Mobile**. As config
 
 ---
 
+## 🧪 Foundry v14 (beta)
+
+O módulo instala e roda no Foundry v14, mas o suporte ainda está em **beta**: ele foi adaptado pelas notas de versão do v14 e ainda não foi testado numa mesa de verdade.
+
+- O que muda no v14 já é tratado: o novo campo do chat e o novo formato das condições.
+- Se algo falhar, só aquele recurso para; o resto do módulo continua funcionando.
+- Encontrou um problema? Abra **Mais → Diagnóstico → Abrir issue no GitHub**. O relatório mostra a versão do Foundry e os erros.
+
+---
+
 ## ❓ Dúvidas e problemas
 
 <details>
@@ -428,5 +439,5 @@ A Action [**Release**](.github/workflows/release.yml) percebe a versão nova, ge
 ---
 
 <div align="center">
-<sub>Feito para a mesa da RPGzada 🎲 · Foundry VTT v13 e v14 · D&D 5e</sub>
+<sub>Feito para a mesa da RPGzada 🎲 · Foundry VTT v13 (v14 em beta) · D&D 5e</sub>
 </div>
