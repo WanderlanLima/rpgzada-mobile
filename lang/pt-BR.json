@@ -150,7 +150,8 @@
       "Logout": "Sair",
       "KeepAwake": "Tela sempre ligada",
       "MoveConfirm": "Confirmar movimento",
-      "Alerts": "Avisos"
+      "Alerts": "Avisos",
+      "News": "Novidades"
     },
     "Install": {
       "Title": "Instalar como app",
@@ -235,6 +236,11 @@
       "Screen": "Tela sempre ligada: {state}",
       "On": "ativa",
       "Off": "inativa"
+    },
+    "News": {
+      "Title": "Novidades!",
+      "All": "Ver todas as versões",
+      "Ok": "Entendi"
     }
   }
 }

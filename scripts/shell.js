@@ -5,6 +5,7 @@ import { TokenPanel } from "./token-panel.js";
 import { initKeepAwake, initReconnect, isScreenKeptAwake } from "./session.js";
 import { initImageViewer } from "./image-viewer.js";
 import { buildReport, copyReport, issueUrl } from "./diagnostics.js";
+import { showWhatsNew } from "./whats-new.js";
 
 /** Foundry sidebar tabs reachable from the "More" menu: [tab, icon]. */
 const SIDEBAR_TABS = [
@@ -280,6 +281,7 @@ class MobileShell {
         ${tile("keepawake", "fa-solid fa-sun", t("More.KeepAwake"), "", setting("keepAwake") !== false)}
         ${tile("moveconfirm", "fa-solid fa-route", t("More.MoveConfirm"), "", setting("moveConfirm") !== false)}
         ${tile("alerts", "fa-solid fa-bell", t("More.Alerts"), "", setting("alerts") !== false)}
+        ${tile("news", "fa-solid fa-gift", t("More.News"))}
         ${tile("diag", "fa-solid fa-stethoscope", t("Diag.Title"))}
         ${tile("desktop", "fa-solid fa-desktop", t("More.Desktop"))}
       </div>
@@ -337,6 +339,7 @@ class MobileShell {
           this.#renderMore();
         });
       }
+      case "news": return showWhatsNew({ force: true });
       case "diag":
         this.morePage = "diag";
         return this.#renderMore();

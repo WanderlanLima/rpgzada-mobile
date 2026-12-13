@@ -62,7 +62,7 @@ jobs:
 
       - name: Build module.zip
         if: steps.version.outputs.exists == 'false'
-        run: zip -r module.zip module.json manifest.webmanifest login.html setup.html scripts styles lang assets vendor README.md
+        run: zip -r module.zip module.json manifest.webmanifest login.html setup.html changelog.json scripts styles lang assets vendor README.md
 
       - name: Publish the release
         if: steps.version.outputs.exists == 'false'

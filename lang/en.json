@@ -150,7 +150,8 @@
       "Logout": "Log out",
       "KeepAwake": "Keep screen on",
       "MoveConfirm": "Confirm moves",
-      "Alerts": "Alerts"
+      "Alerts": "Alerts",
+      "News": "What's new"
     },
     "Install": {
       "Title": "Install as app",
@@ -235,6 +236,11 @@
       "Screen": "Keep screen on: {state}",
       "On": "active",
       "Off": "inactive"
+    },
+    "News": {
+      "Title": "What's new!",
+      "All": "See all versions",
+      "Ok": "Got it"
     }
   }
 }

@@ -495,6 +495,40 @@ assert.equal(more.querySelector(".rm-scale-value b").textContent, "110%");
 more.querySelector('[data-action="scale-reset"]').click(); await flush();
 assert.equal(css.getPropertyValue("--rm-zoom"), "0.85");
 
+/* ---- what's new ---- */
+{
+  const changelog = JSON.parse(fs.readFileSync(path.join(ROOT, "changelog.json"), "utf8"));
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));
+  assert.equal(changelog[0].version, manifest.version, "changelog.json has the news of the version in module.json (first entry)");
+  for (const e of changelog) assert.ok(e.pt?.length && e.en?.length, `news of ${e.version} in pt and en`);
+  const wn = await import(path.join(BUILD, "whats-new.js"));
+  const log2 = [{ version: "0.8.0" }, { version: "0.7.0" }, { version: "0.6.2" }, { version: "0.6.1" }, { version: "0.5.0" }];
+  assert.deepEqual(wn.pickEntries(log2, "0.7.0", null).map(e => e.version), ["0.7.0"], "no record yet: this version only");
+  assert.deepEqual(wn.pickEntries(log2, "0.7.0", "0.6.1").map(e => e.version), ["0.7.0", "0.6.2"], "everything since the last seen");
+  assert.deepEqual(wn.pickEntries(log2, "0.7.0", "0.7.0"), []);
+  assert.deepEqual(wn.pickEntries(log2, "0.7.0", "0.4.0").map(e => e.version), ["0.7.0", "0.6.2", "0.6.1"], "at most 3");
+
+  game.modules.get("rpgzada-mobile").version = manifest.version;
+  game.i18n.lang = "pt-BR";
+  globalThis.fetch = async () => ({ ok: true, json: async () => changelog });
+  localStorage.removeItem("rpgzada-mobile.seenVersion");
+  await wn.showWhatsNew();
+  const news = document.getElementById("rm-news");
+  assert.ok(news, "shown after an update");
+  assert.equal(news.querySelector("h2").textContent, "Novidades!");
+  assert.equal(news.querySelectorAll("li").length, changelog[0].pt.length);
+  news.querySelector(".rm-news-ok").click();
+  assert.ok(!document.getElementById("rm-news"), "closed");
+  assert.equal(localStorage.getItem("rpgzada-mobile.seenVersion"), manifest.version);
+  await wn.showWhatsNew();
+  assert.ok(!document.getElementById("rm-news"), "only once");
+  nav("more");
+  document.querySelector('#rm-more [data-action="news"]').click();
+  await flush();
+  assert.ok(document.getElementById("rm-news"), "can be reopened from More");
+  document.querySelector("#rm-news .rm-news-ok").click();
+}
+
 /* ---- put an actor on the map ---- */
 {
   game.actors.get = id => game.actors.find(a => a.id === id);

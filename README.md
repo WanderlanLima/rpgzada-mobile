@@ -304,6 +304,10 @@ Depois de escolher o nível, ainda dá para ajustar:
 
 O módulo **adapta o tamanho dos menus à tela sozinho**: num celular comum, o chat, a barra lateral e as janelas do Foundry ficam em 85%. Por cima disso, em **Mais → Escala dos menus**, você aumenta ou diminui **todos os menus** de 60% a 150%. Os menus do módulo e os do Foundry mudam juntos. O ajuste automático continua funcionando ao girar o celular ou trocar de aparelho, e **Padrão** volta ao normal.
 
+### 🎁 Novidades
+
+Depois de cada atualização, uma janela mostra **uma única vez** o que mudou, no celular e no computador. Para ver de novo, use **Mais → Novidades**.
+
 ### ✋ Toque em toda a interface
 
 No Foundry de computador, muita coisa depende do clique direito e de arrastar com o mouse. No celular:
@@ -444,6 +448,8 @@ scripts/
   image-viewer.js        imagens em tela cheia com pinça
   token-panel.js         painel rápido do token (barras e condições)
   diagnostics.js         relatório de diagnóstico e captura de erros
+  whats-new.js           janela de novidades (lê changelog.json)
+changelog.json           novidades de cada versão (pt e en), a mais nova primeiro
 vendor/socket.io.min.js  cliente Socket.IO 4 (MIT) para a tela de entrada
 styles/mobile.css        visual do jogo (retrato e paisagem)
 styles/gate.css          cartão de tela cheia
@@ -486,8 +492,9 @@ No console, `game.modules.get("rpgzada-mobile").api` expõe o estado do módulo.
 <details>
 <summary><b>Publicar uma versão nova</b></summary>
 
-1. Aumente o `"version"` no `module.json` (por exemplo, de `0.1.0` para `0.1.1`).
-2. Envie para a branch `main`.
+1. Aumente o `"version"` no `module.json` (por exemplo, de `0.7.0` para `0.7.1`).
+2. Adicione as novidades no **início** do `changelog.json`, em português (`pt`) e inglês (`en`). É esse texto que aparece na janela de novidades. Os testes falham se a versão nova não estiver lá.
+3. Envie para a branch `main`.
 
 A Action [**Release**](.github/workflows/release.yml) percebe a versão nova, gera o `module.zip` e publica a release `v0.1.1` com o `module.json`. Em um ou dois minutos o Foundry oferece a atualização. Um push sem mudar a versão não publica nada.
 </details>

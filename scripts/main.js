@@ -7,6 +7,7 @@ import { Shell } from "./shell.js";
 import { initFullscreenGate } from "./fullscreen.js";
 import { hideLowResolutionWarning } from "./quiet.js";
 import { captureErrors } from "./diagnostics.js";
+import { showWhatsNew } from "./whats-new.js";
 
 captureErrors(); // as early as possible, for the diagnostics page
 
@@ -67,4 +68,6 @@ Hooks.once("ready", () => {
     hideLowResolutionWarning(); // removes it now and every time Foundry shows it again
   }
   console.log(`${MODULE_ID} | ready (touch: ${state.touch}, mobile layout: ${state.shell})`);
+  // News of a new version, once per device (on every device, phone or computer)
+  setTimeout(() => attempt("what's new", () => showWhatsNew()), 1500);
 });

@@ -1,0 +1,61 @@
+[
+  {
+    "version": "0.7.0",
+    "pt": [
+      "Agora, a cada atualização, esta janela mostra as novidades uma única vez.",
+      "Dá para rever as novidades quando quiser em Mais → Novidades."
+    ],
+    "en": [
+      "After each update, this window shows what's new, just once.",
+      "You can see it again any time in More → What's new."
+    ]
+  },
+  {
+    "version": "0.6.2",
+    "pt": [
+      "Colocar no mapa: em Mais → Atores, segure o ator, escolha Colocar no mapa e toque onde ele deve aparecer.",
+      "Arrastar um ator até o mapa ficou possível também no Chrome do Android: a lista some enquanto você arrasta."
+    ],
+    "en": [
+      "Put on the map: in More → Actors, hold an actor, choose Put on the map and tap where it should go.",
+      "Dragging an actor onto the map now also works in Chrome on Android: the list hides while you drag."
+    ]
+  },
+  {
+    "version": "0.6.1",
+    "pt": ["Suporte ao Foundry v14 em beta."],
+    "en": ["Foundry v14 support in beta."]
+  },
+  {
+    "version": "0.6.0",
+    "pt": [
+      "Compatível com o Foundry v14: novo campo de chat e novo formato das condições.",
+      "Se um recurso falhar, só ele para; o resto do módulo continua funcionando."
+    ],
+    "en": [
+      "Compatible with Foundry v14: new chat box and new condition format.",
+      "If one feature fails, only that one stops; the rest of the module keeps working."
+    ]
+  },
+  {
+    "version": "0.5.0",
+    "pt": [
+      "Tela sempre ligada e reconexão automática quando a internet oscila.",
+      "Imagens e diários em tela cheia, com pinça para dar zoom.",
+      "Tocar no mapa mostra o caminho e a distância antes de mover.",
+      "Painel \"Sua vez!\" com o botão Encerrar turno.",
+      "Avisos com vibração para mensagens privadas e pings do mestre.",
+      "Painel rápido do token: segure o token para mudar PV, PM e condições.",
+      "Página de Diagnóstico para relatar problemas."
+    ],
+    "en": [
+      "Screen stays on, and the game reconnects by itself when the internet drops.",
+      "Full-screen images and journals, with pinch to zoom.",
+      "Tapping the map shows the path and distance before moving.",
+      "\"Your turn!\" panel with an End turn button.",
+      "Vibration alerts for whispers and GM pings.",
+      "Token quick panel: hold a token to change HP, MP and conditions.",
+      "Diagnostics page to report problems."
+    ]
+  }
+]
