@@ -360,7 +360,13 @@ class MobileShell {
       case "haptics":
         return game.settings.set(MODULE_ID, "haptics", setting("haptics") === false).then(() => this.#renderMore());
       case "desktop": return safely(() => this.#toDesktop());
-      case "logout": return game.logOut?.();
+      case "logout": {
+        // Leave to the mobile entry page instead of Foundry's /join (which shows the "1024 x 768" warning).
+        // Opening /join is what logs the user out of the world; the entry page does that itself.
+        try { game.socket?.disconnect?.(); } catch { /* already gone */ }
+        window.location.href = foundry.utils.getRoute(`modules/${MODULE_ID}/login.html`);
+        return;
+      }
     }
   }
 

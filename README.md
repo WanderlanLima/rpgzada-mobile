@@ -386,7 +386,12 @@ Desligue o botão 👣 **Tocar para mover** no canto do mapa. Você continua pod
 <details>
 <summary><b>Apareceu o aviso de "1024px por 768px"</b></summary>
 
-Dentro do jogo e na configuração em modo celular, o módulo remove esse aviso. Ele só continua aparecendo se você abrir `/setup` direto pelo endereço normal. Use o link da dúvida acima.
+O Foundry não carrega módulos nas telas de login (`/join`) e de configuração (`/setup`) normais, então o aviso continua aparecendo nelas. Use as telas do módulo, que não têm o aviso:
+
+- **Login:** `https://SEU-SERVIDOR/modules/rpgzada-mobile/login.html`
+- **Configuração:** `https://SEU-SERVIDOR/modules/rpgzada-mobile/setup.html`
+
+Dentro do jogo, o módulo remove o aviso sozinho. O botão **Mais → Sair** já leva à tela de login do módulo, e o app instalado sempre abre nela.
 </details>
 
 <details>

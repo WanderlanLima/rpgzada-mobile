@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.7.1",
+    "pt": [
+      "O botão Sair agora leva à tela de entrada do celular, sem o aviso de 1024 × 768 do login normal do Foundry."
+    ],
+    "en": [
+      "The Log out button now goes to the mobile entry page, without the 1024 × 768 warning of Foundry's standard login."
+    ]
+  },
+  {
     "version": "0.7.0",
     "pt": [
       "Agora, a cada atualização, esta janela mostra as novidades uma única vez.",
@@ -23,8 +32,12 @@
   },
   {
     "version": "0.6.1",
-    "pt": ["Suporte ao Foundry v14 em beta."],
-    "en": ["Foundry v14 support in beta."]
+    "pt": [
+      "Suporte ao Foundry v14 em beta."
+    ],
+    "en": [
+      "Foundry v14 support in beta."
+    ]
   },
   {
     "version": "0.6.0",
