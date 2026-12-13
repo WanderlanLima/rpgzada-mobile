@@ -9,9 +9,11 @@
 [![Foundry v13](https://img.shields.io/badge/Foundry-v13-ff6400?style=flat-square)](https://foundryvtt.com)
 [![Foundry v14 beta](https://img.shields.io/badge/Foundry%20v14-beta-8a63d2?style=flat-square)](#-foundry-v14-beta)
 [![D&D 5e](https://img.shields.io/badge/Sistema-D%26D%205e-c0392b?style=flat-square)](https://github.com/foundryvtt/dnd5e)
+[![Fabula Ultima](https://img.shields.io/badge/Sistema-Fabula%20Ultima-2e86c1?style=flat-square)](#-sistemas)
 [![Versão](https://img.shields.io/github/v/release/WanderlanLima/rpgzada-mobile?style=flat-square&label=vers%C3%A3o&color=e0a33c)](https://github.com/WanderlanLima/rpgzada-mobile/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/WanderlanLima/rpgzada-mobile/total?style=flat-square&color=4cae63)](https://github.com/WanderlanLima/rpgzada-mobile/releases)
 
+[Sistemas](#-sistemas) •
 [Instalação](#-instalação) •
 [Primeiros passos](#-primeiros-passos-no-celular) •
 [Funcionalidades](#-funcionalidades) •
@@ -39,6 +41,16 @@ O Foundry VTT foi feito para computador: no celular, os botões ficam minúsculo
 | 🖼️ | **Imagens em tela cheia** com pinça para dar zoom |
 | ❤️ | **Painel rápido do token**: PV, PM e condições sem abrir a ficha |
 | 🔓 | **Acesso a tudo do Foundry:** diário, compêndios, macros, configurações |
+
+---
+
+## 🎲 Sistemas
+
+| Sistema | Suporte |
+|---|---|
+| **D&D 5e** | Completo, com a **ficha de celular** própria do módulo |
+| **Fabula Ultima** | Completo. A aba **Ficha** abre a ficha do próprio sistema em tela cheia; PV, PM e condições ficam no **painel rápido do token** |
+| Outros sistemas | Tudo funciona, menos a ficha de celular: a aba **Ficha** abre a ficha do sistema |
 
 ---
 
@@ -439,5 +451,5 @@ A Action [**Release**](.github/workflows/release.yml) percebe a versão nova, ge
 ---
 
 <div align="center">
-<sub>Feito para a mesa da RPGzada 🎲 · Foundry VTT v13 (v14 em beta) · D&D 5e</sub>
+<sub>Feito para a mesa da RPGzada 🎲 · Foundry VTT v13 (v14 em beta) · D&D 5e · Fabula Ultima</sub>
 </div>
