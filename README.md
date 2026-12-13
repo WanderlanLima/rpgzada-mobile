@@ -49,7 +49,7 @@ O Foundry VTT foi feito para computador: no celular, os botões ficam minúsculo
 | Sistema | Suporte |
 |---|---|
 | **D&D 5e** | Completo, com a **ficha de celular** própria do módulo |
-| **Fabula Ultima** | Completo. A aba **Ficha** abre a ficha do próprio sistema em tela cheia; PV, PM e condições ficam no **painel rápido do token** |
+| **Fabula Ultima** | Suportado. A aba **Ficha** abre a ficha do próprio sistema em tela cheia; PV, PM e condições ficam no **painel rápido do token** |
 | Outros sistemas | Tudo funciona, menos a ficha de celular: a aba **Ficha** abre a ficha do sistema |
 
 ---
