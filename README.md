@@ -60,16 +60,20 @@ Escolha **um** dos dois jeitos. Depois, ative o módulo no mundo (passo final).
 
 ### Opção 1: pelo Foundry (recomendado)
 
-1. Na tela inicial do Foundry, vá em **Add-on Modules** → **Install Module**.
-2. No campo **Manifest URL**, cole:
+1. Entre na **área de administração** do Foundry (a tela de configuração, onde ficam os mundos).
+2. Abra a aba **Módulos Adicionais** e clique em **Instalar Módulo**.
+3. No campo **URL do Manifesto**, lá embaixo, cole:
 
    ```
    https://github.com/WanderlanLima/rpgzada-mobile/releases/latest/download/module.json
    ```
 
-3. Clique em **Install**.
+4. Clique em **Instalar**.
 
-Com essa opção, o Foundry avisa quando sair versão nova: é só clicar em **Update**.
+Com essa opção, o Foundry avisa quando sair versão nova: é só clicar em **Atualizar** na aba Módulos Adicionais.
+
+> [!NOTE]
+> Se o seu Foundry estiver em inglês, os nomes são **Add-on Modules**, **Install Module**, **Manifest URL** e **Install**.
 
 ### Opção 2: baixando o arquivo
 
@@ -84,14 +88,14 @@ Com essa opção, o Foundry avisa quando sair versão nova: é só clicar em **U
 4. Reinicie o Foundry.
 
 > [!TIP]
-> **Onde fica a pasta `Data`?** No Foundry, veja em **Configuration → User Data Path**. Os locais comuns são:
+> **Onde fica a pasta `Data`?** Na área de administração do Foundry, veja em **Configuração → Caminho dos Dados do Usuário** (*Configuration → User Data Path*). Os locais comuns são:
 > - **Windows:** `%localappdata%\FoundryVTT\Data`
 > - **macOS:** `~/Library/Application Support/FoundryVTT/Data`
 > - **Linux:** `~/.local/share/FoundryVTT/Data`
 
 ### Passo final: ativar no mundo
 
-Abra o mundo e vá em **⚙️ Game Settings → Manage Modules**, marque **RPGzada Mobile** e salve. Pronto! 🎉
+Abra o mundo, vá em **⚙️ Configurações do Jogo → Gerenciar Módulos** (*Game Settings → Manage Modules*), marque **RPGzada Mobile** e salve. Pronto! 🎉
 
 > [!NOTE]
 > Funciona no **Foundry v13**. O suporte ao **v14** está em [beta](#-foundry-v14-beta).
