@@ -78,7 +78,10 @@
       "MoveTo": "Move {distance}",
       "MoveHere": "Move here",
       "MoveConfirm": "Move",
-      "MoveCancel": "Cancel"
+      "MoveCancel": "Cancel",
+      "PlaceOnMap": "Put on the map",
+      "PlaceHint": "Tap the map where {name} should go",
+      "NoTokenPermission": "You aren't allowed to create tokens. The GM can allow it in Settings → Permissions (\"Create New Tokens\")."
     },
     "Sheet": {
       "Tab": {

@@ -495,6 +495,49 @@ assert.equal(more.querySelector(".rm-scale-value b").textContent, "110%");
 more.querySelector('[data-action="scale-reset"]').click(); await flush();
 assert.equal(css.getPropertyValue("--rm-zoom"), "0.85");
 
+/* ---- put an actor on the map ---- */
+{
+  game.actors.get = id => game.actors.find(a => a.id === id);
+  game.user.can = () => true;
+  CONST.GRID_SNAPPING_MODES = { TOP_LEFT_VERTEX: 16 };
+  canvas.grid.type = 1;
+  canvas.grid.getSnappedPoint = p => ({ x: Math.round(p.x / 100) * 100, y: Math.round(p.y / 100) * 100 });
+  canvas.scene = { createEmbeddedDocuments: async (type, docs) => log("create", type, docs[0].x, docs[0].y) };
+  actor.getTokenDocument = async () => ({ width: 1, height: 1, updateSource(d) { Object.assign(this, d); }, toObject() { return { x: this.x, y: this.y }; } });
+  const options = [];
+  Hooks.call("getActorContextOptions", null, options);
+  assert.equal(options[0].name, "Colocar no mapa");
+  const li = document.createElement("li"); li.dataset.entryId = "hero";
+  assert.ok(options[0].condition(li));
+  nav("more");
+  options[0].callback(li);
+  assert.ok(document.body.classList.contains("rm-view-map"), "back to the map");
+  const bar = document.getElementById("rm-place-bar");
+  assert.ok(!bar.hidden);
+  assert.equal(bar.querySelector(".rm-move-text").textContent, "Toque no mapa onde colocar Lia <Elfa>");
+  const spot = toScreen({ x: 2040, y: 2260 });
+  const pidp = 5000;
+  touch("pointerdown", spot.x, spot.y, pidp); touch("pointerup", spot.x, spot.y, pidp);
+  await flush();
+  assert.ok(calls.includes("create:Token:2000:2200"), calls.slice(-3).join(" | "));
+  assert.ok(bar.hidden, "bar closes after placing");
+  // no permission: warning instead
+  game.user.can = () => false;
+  assert.equal(options[0].condition(li), false, "option hidden without permission");
+  game.user.can = () => true;
+}
+
+/* ---- native drag out of the sidebar reveals the map ---- */
+{
+  const item = document.createElement("li"); item.setAttribute("draggable", "true");
+  document.getElementById("sidebar").append(item);
+  const ds = new w.Event("dragstart", { bubbles: true }); ds.__trusted = true; item.dispatchEvent(ds);
+  assert.ok(document.body.classList.contains("rm-dragging-out"));
+  const de = new w.Event("dragend", { bubbles: true }); de.__trusted = true; item.dispatchEvent(de);
+  assert.ok(!document.body.classList.contains("rm-dragging-out"));
+  item.remove();
+}
+
 /* ---- "your turn" panel ---- */
 game.combat = { started: true, round: 3, combatant: { name: "Lia", actor, isOwner: true }, nextTurn: async () => log("nextTurn") };
 Hooks.call("updateCombat", game.combat, { turn: 2 });

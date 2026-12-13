@@ -136,6 +136,21 @@ export function initTouchUI() {
     reset();
   }, { capture: true, passive: false });
 
+  // Some browsers (Chrome on Android) start their own drag on a long press. Reveal the map for it too.
+  let nativeDragTimer = null;
+  const endNativeDrag = () => {
+    clearTimeout(nativeDragTimer);
+    document.body.classList.remove("rm-dragging-out");
+  };
+  document.addEventListener("dragstart", e => {
+    if (!e.isTrusted || !(e.target instanceof Element) || !e.target.closest("#sidebar")) return;
+    document.body.classList.add("rm-dragging-out");
+    clearTimeout(nativeDragTimer);
+    nativeDragTimer = setTimeout(endNativeDrag, 30000); // never leave the sidebar hidden
+  }, true);
+  document.addEventListener("dragend", e => { if (e.isTrusted) endNativeDrag(); }, true);
+  document.addEventListener("drop", e => { if (e.isTrusted) setTimeout(endNativeDrag, 0); }, true);
+
   document.addEventListener("touchcancel", () => {
     if (st?.dragging) endDrag(false);
     reset();

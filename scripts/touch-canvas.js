@@ -37,6 +37,7 @@ export class CanvasTouch {
     this.onOpenSheet = null;       // set by the shell: open the mobile sheet for an actor
     this.onTokenMenu = null;       // set by the shell: quick panel for a token (long press)
     this.pendingMove = null;       // tap-to-move preview waiting for confirmation
+    this.placing = null;           // actor waiting for a tap on the map to become a token
 
     const handler = e => this.#handle(e);
     for (const type of ["pointerdown", "pointermove", "pointerup", "pointercancel"]) {
@@ -115,7 +116,7 @@ export class CanvasTouch {
     this.down = { p, hit };
     const tokenLayer = !!canvas.tokens?.active;
 
-    if (this.tool && tokenLayer) {
+    if ((this.tool && tokenLayer) || this.placing) {
       this.mode = "tool";
       return;
     }
@@ -354,6 +355,47 @@ export class CanvasTouch {
   }
 
   /* -------------------------------------------- */
+  /*  Put an actor on the map with a tap          */
+  /* -------------------------------------------- */
+
+  startPlacing(actor) {
+    this.cancelMove();
+    if (this.tool) this.setTool(this.tool);
+    this.placing = actor;
+    this.#placeBar().show(actor.name);
+  }
+
+  stopPlacing() {
+    this.placing = null;
+    this.placeBarApi?.hide();
+  }
+
+  #placeBar() {
+    if (!this.placeBarApi) {
+      const el = document.createElement("div");
+      el.id = "rm-place-bar";
+      el.className = "rm-map-bar";
+      el.hidden = true;
+      el.innerHTML = `
+        <i class="fa-solid fa-person-circle-plus"></i>
+        <span class="rm-move-text"></span>
+        <button type="button" class="rm-btn" data-action="cancel"><i class="fa-solid fa-xmark"></i> ${t("Map.MoveCancel")}</button>`;
+      el.addEventListener("click", ev => {
+        if (ev.target.closest("[data-action=cancel]")) this.stopPlacing();
+      });
+      document.body.append(el);
+      this.placeBarApi = {
+        show: name => {
+          el.querySelector(".rm-move-text").textContent = t("Map.PlaceHint", { name });
+          el.hidden = false;
+        },
+        hide: () => { el.hidden = true; }
+      };
+    }
+    return this.placeBarApi;
+  }
+
+  /* -------------------------------------------- */
   /*  Tap to move, with a preview to confirm      */
   /* -------------------------------------------- */
 
@@ -421,6 +463,12 @@ export class CanvasTouch {
   async #toolTap(pt) {
     const { token } = this.#pick(pt);
     const world = this.#toWorld(pt);
+
+    if (this.placing) {
+      const actor = this.placing;
+      this.stopPlacing();
+      return placeActorAt(actor, world);
+    }
 
     if (this.tool === "target") {
       if (token) {
@@ -501,6 +549,27 @@ function isBlocked(token, dest) {
     console.warn("rpgzada-mobile | collision test failed", err);
   }
   return false;
+}
+
+/** Create a token of `actor` centred on `world` (snapped to the grid), like dropping it on the map. */
+export async function placeActorAt(actor, world) {
+  if (!canvas.scene) return;
+  if (!game.user.can("TOKEN_CREATE")) {
+    ui.notifications.warn(t("Map.NoTokenPermission"));
+    return;
+  }
+  const doc = await actor.getTokenDocument({}, { parent: canvas.scene });
+  const size = canvas.dimensions.size;
+  const w = (doc.width ?? 1) * size;
+  const h = (doc.height ?? 1) * size;
+  let pos = { x: world.x - w / 2, y: world.y - h / 2 };
+  try {
+    const mode = CONST.GRID_SNAPPING_MODES?.TOP_LEFT_VERTEX;
+    if (canvas.grid.type && mode !== undefined) pos = canvas.grid.getSnappedPoint(pos, { mode });
+  } catch { /* gridless or older API: keep the point */ }
+  doc.updateSource({ x: pos.x, y: pos.y });
+  vibrate(15);
+  return canvas.scene.createEmbeddedDocuments("Token", [doc.toObject()]);
 }
 
 /** Where a token would go if moved to `world`: snapped position, center, distance and whether a wall blocks it. */

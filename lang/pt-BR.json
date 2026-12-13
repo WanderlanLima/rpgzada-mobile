@@ -78,7 +78,10 @@
       "MoveTo": "Mover {distance}",
       "MoveHere": "Mover para cá",
       "MoveConfirm": "Mover",
-      "MoveCancel": "Cancelar"
+      "MoveCancel": "Cancelar",
+      "PlaceOnMap": "Colocar no mapa",
+      "PlaceHint": "Toque no mapa onde colocar {name}",
+      "NoTokenPermission": "Você não tem permissão para criar tokens. O mestre libera em Configurações → Permissões (\"Criar novos tokens\")."
     },
     "Sheet": {
       "Tab": {

@@ -178,6 +178,17 @@ Ficam no canto direito do mapa:
 | 🛠️ | **Ferramentas da cena:** mostra os controles completos do Foundry (paredes, luzes, templates, desenhos) |
 | ⌖ | **Centralizar:** leva a câmera até o seu token. Tocar de novo em 🗺️ **Mapa** na barra faz o mesmo |
 
+#### Colocar um token no mapa
+
+1. Abra **Mais → Atores**.
+2. **Segure** o ator e escolha **Colocar no mapa**.
+3. Toque no mapa onde o token deve aparecer.
+
+Também dá para **segurar e arrastar** o ator até o mapa: a lista some enquanto você arrasta, para o mapa ficar livre.
+
+> [!NOTE]
+> Jogadores só conseguem colocar tokens se o mestre liberar a permissão **Criar novos tokens** em **Configurações → Permissões**.
+
 #### Painel rápido do token
 
 Segure o dedo num token seu (ou em qualquer token, se você for o mestre) para abrir o painel:
@@ -390,6 +401,12 @@ Ela também abre pela tela de entrada, em **Administração do servidor → Abri
 <summary><b>No iPhone não fica em tela cheia</b></summary>
 
 O Safari não deixa páginas da web ocuparem a tela inteira. **Instale como app** (Compartilhar → Adicionar à Tela de Início): o app abre sem as barras do Safari.
+</details>
+
+<details>
+<summary><b>Não consigo colocar o token de um ator no mapa</b></summary>
+
+Em **Mais → Atores**, segure o ator e escolha **Colocar no mapa**, depois toque no mapa. Se a opção não aparecer para um jogador, o mestre precisa liberar **Criar novos tokens** em **Configurações → Permissões**.
 </details>
 
 <details>

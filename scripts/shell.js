@@ -114,6 +114,7 @@ class MobileShell {
       canvas?.tokens?.hud?.close?.();
       this.tokenPanel?.close();
       this.touch?.cancelMove();
+      this.touch?.stopPlacing();
     }
     if (view === "sheet") this.sheet.render();
     if (view === "more") {
@@ -491,6 +492,37 @@ class MobileShell {
 
   #registerHooks() {
     Hooks.on("renderSidebar", () => this.#markSidebarAncestors());
+
+    // Actors list: "Put on the map" (then tap where), easier than dragging on a phone
+    const addPlaceOption = (_app, options) => {
+      if (!this.touch || !Array.isArray(options)) return;
+      const actorOf = li => {
+        const el = li instanceof HTMLElement ? li : li?.[0];
+        const id = el?.dataset?.entryId ?? el?.dataset?.documentId;
+        return id ? game.actors.get(id) : null;
+      };
+      options.unshift({
+        name: t("Map.PlaceOnMap"),
+        label: t("Map.PlaceOnMap"),
+        icon: '<i class="fa-solid fa-person-circle-plus"></i>',
+        condition: li => !!canvas?.ready && !!canvas.scene && game.user.can("TOKEN_CREATE") && !!actorOf(li),
+        visible: li => !!canvas?.ready && !!canvas.scene && game.user.can("TOKEN_CREATE") && !!actorOf(li),
+        callback: li => {
+          const actor = actorOf(li);
+          if (!actor) return;
+          this.setView("map");
+          this.touch.startPlacing(actor);
+        },
+        onClick: (_event, li) => {
+          const actor = actorOf(li);
+          if (!actor) return;
+          this.setView("map");
+          this.touch.startPlacing(actor);
+        }
+      });
+    };
+    Hooks.on("getActorContextOptions", addPlaceOption);          // v13+
+    Hooks.on("getActorDirectoryEntryContext", addPlaceOption);   // older name
 
     // Rolls: badge on the Chat tab + a short result card over whatever is open
     const diceSoNice = game.modules.get("dice-so-nice")?.active;

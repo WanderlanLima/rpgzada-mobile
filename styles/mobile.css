@@ -850,7 +850,7 @@ body.rm-mobile #sidebar :is(#chat-controls, .chat-controls) { flex: none !import
    Floating panels: move confirmation, "your turn", token quick panel
    ========================================================================== */
 
-#rm-move-confirm, #rm-turn {
+#rm-move-confirm, #rm-turn, #rm-place-bar {
   position: fixed;
   left: calc(var(--rm-rail) + 12px);
   right: calc(76px * var(--rm-ui, 1) + env(safe-area-inset-right, 0px));
@@ -870,9 +870,9 @@ body.rm-mobile #sidebar :is(#chat-controls, .chat-controls) { flex: none !import
   box-shadow: 0 8px 26px rgb(0 0 0 / 50%);
   zoom: var(--rm-ui, 1);
 }
-#rm-move-confirm[hidden], #rm-turn[hidden] { display: none; }
-#rm-move-confirm > i, #rm-turn > i { color: var(--rm-accent); font-size: 18px; margin: 0; }
-#rm-move-confirm .rm-move-text { flex: 1; font-weight: 600; }
+#rm-move-confirm[hidden], #rm-turn[hidden], #rm-place-bar[hidden] { display: none; }
+#rm-move-confirm > i, #rm-turn > i, #rm-place-bar > i { color: var(--rm-accent); font-size: 18px; margin: 0; }
+#rm-move-confirm .rm-move-text, #rm-place-bar .rm-move-text { flex: 1; font-weight: 600; }
 #rm-move-confirm .rm-btn, #rm-turn .rm-btn { min-height: 42px; }
 #rm-turn { border-color: var(--rm-accent); }
 #rm-turn .rm-turn-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -973,3 +973,7 @@ body:not(.rm-mobile) #rm-turn { display: none; }
 
 body.rm-token-panel-open :is(#rm-fabs, #rm-move-confirm) { display: none !important; }
 @media (orientation: portrait) { body.rm-token-panel-open #rm-turn { display: none; } }
+
+#rm-place-bar { border-color: var(--rm-accent); z-index: 47; }
+body.rm-my-turn #rm-place-bar { bottom: calc(var(--rm-nav-h) + 76px); }
+body:not(.rm-view-map) #rm-place-bar { display: none; }
