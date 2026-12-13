@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.7.3",
+    "pt": [
+      "Correção: a opção Colocar no mapa agora aparece ao segurar um ator em Mais → Atores.",
+      "Correção: ao arrastar um ator, a lista fica invisível de verdade e o token pode ser solto no mapa."
+    ],
+    "en": [
+      "Fix: Put on the map now shows up when holding an actor in More → Actors.",
+      "Fix: while dragging an actor, the list really turns invisible so the token can be dropped on the map."
+    ]
+  },
+  {
     "version": "0.7.2",
     "pt": [
       "Correção: a janela de novidades podia sumir sozinha logo ao abrir."

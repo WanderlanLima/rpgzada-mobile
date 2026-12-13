@@ -63,7 +63,13 @@ body.rm-touch :is(a, button, img, [draggable="true"], .directory-item, .item, .c
 }
 #rm-drag-ghost img { width: 32px; height: 32px; border: 0; border-radius: 6px; object-fit: cover; }
 
-body.rm-dragging-out #sidebar { visibility: hidden; }
+/* While dragging something out of the sidebar, it turns invisible and lets the drop reach the map */
+body.rm-dragging-out #sidebar,
+body.rm-dragging-out #sidebar * {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
 
 /* --------------------------------------------------------------------------
    Mobile layout: what of Foundry's desktop UI is shown

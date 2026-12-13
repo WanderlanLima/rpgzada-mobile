@@ -168,6 +168,12 @@ for (const f of fs.readdirSync(path.join(ROOT, "scripts"))) {
 }
 await import(path.join(BUILD, "main.js"));
 Hooks.call("init");
+const earlyMenu = [];
+Hooks.call("getActorContextOptions", { documentName: "Actor" }, earlyMenu); // Foundry builds the sidebar menus before "ready"
+assert.equal(earlyMenu.length, 1, "option added even to menus built before ready");
+const itemMenu = [];
+Hooks.call("getDocumentDirectoryContextOptions", { documentName: "Item" }, itemMenu);
+assert.equal(itemMenu.length, 0, "not added to other directories");
 Hooks.call("setup");
 Hooks.call("ready");
 const api = game.modules.get("rpgzada-mobile").api;

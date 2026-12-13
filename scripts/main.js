@@ -36,6 +36,8 @@ Hooks.once("init", () => {
     attempt("touch interface", initTouchUI);
   }
 
+  if (state.shell) attempt("actor menu", () => Shell.registerEarlyHooks(state.canvasTouch));
+
   const mod = game.modules.get(MODULE_ID);
   if (mod) mod.api = { state, shell: Shell, moveTokenTo };
 });

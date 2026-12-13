@@ -499,39 +499,47 @@ class MobileShell {
     }
   }
 
-  #registerHooks() {
-    Hooks.on("renderSidebar", () => this.#markSidebarAncestors());
-
-    // Actors list: "Put on the map" (then tap where), easier than dragging on a phone
-    const addPlaceOption = (_app, options) => {
-      if (!this.touch || !Array.isArray(options)) return;
-      const actorOf = li => {
-        const el = li instanceof HTMLElement ? li : li?.[0];
-        const id = el?.dataset?.entryId ?? el?.dataset?.documentId;
-        return id ? game.actors.get(id) : null;
-      };
+  /**
+   * Actors list: "Put on the map" (then tap where), easier than dragging on a phone.
+   * Registered during "init": Foundry builds the sidebar's menus before "ready".
+   */
+  registerEarlyHooks(touch) {
+    this.touch = touch;
+    const actorOf = li => {
+      const el = li instanceof HTMLElement ? li : li?.[0];
+      const id = el?.dataset?.entryId ?? el?.dataset?.documentId;
+      return id ? game.actors?.get(id) ?? null : null;
+    };
+    const usable = li => !!this.touch && !!canvas?.ready && !!canvas.scene && game.user.can("TOKEN_CREATE") && !!actorOf(li);
+    const place = li => {
+      const actor = actorOf(li);
+      if (!actor || !this.touch) return;
+      this.setView("map");
+      this.touch.startPlacing(actor);
+    };
+    const addPlaceOption = (app, options) => {
+      if (!Array.isArray(options) || options.some(o => o?.rmPlace)) return;
+      const docName = app?.documentName ?? app?.collection?.documentName ?? app?.constructor?.documentName;
+      if (docName && docName !== "Actor") return;
       options.unshift({
+        rmPlace: true,
         name: t("Map.PlaceOnMap"),
         label: t("Map.PlaceOnMap"),
         icon: '<i class="fa-solid fa-person-circle-plus"></i>',
-        condition: li => !!canvas?.ready && !!canvas.scene && game.user.can("TOKEN_CREATE") && !!actorOf(li),
-        visible: li => !!canvas?.ready && !!canvas.scene && game.user.can("TOKEN_CREATE") && !!actorOf(li),
-        callback: li => {
-          const actor = actorOf(li);
-          if (!actor) return;
-          this.setView("map");
-          this.touch.startPlacing(actor);
-        },
-        onClick: (_event, li) => {
-          const actor = actorOf(li);
-          if (!actor) return;
-          this.setView("map");
-          this.touch.startPlacing(actor);
-        }
+        condition: usable,
+        visible: usable,
+        callback: place,
+        onClick: (_event, li) => place(li)
       });
     };
-    Hooks.on("getActorContextOptions", addPlaceOption);          // v13+
-    Hooks.on("getActorDirectoryEntryContext", addPlaceOption);   // older name
+    for (const hook of ["getActorContextOptions", "getActorDirectoryContextOptions", "getActorDirectoryEntryContext", "getDocumentDirectoryContextOptions"]) {
+      Hooks.on(hook, addPlaceOption);
+    }
+  }
+
+  #registerHooks() {
+    Hooks.on("renderSidebar", () => this.#markSidebarAncestors());
+
 
     // Rolls: badge on the Chat tab + a short result card over whatever is open
     const diceSoNice = game.modules.get("dice-so-nice")?.active;
