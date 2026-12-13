@@ -56,22 +56,45 @@ O Foundry VTT foi feito para computador: no celular, os botões ficam minúsculo
 
 ## 📥 Instalação
 
-> Só o **mestre** (quem administra o servidor) faz isso, uma vez. Funciona no **Foundry v13**. O suporte ao **v14** está em [beta](#-foundry-v14-beta).
+Escolha **um** dos dois jeitos. Depois, ative o módulo no mundo (passo final).
 
-1. Na tela inicial do Foundry, abra **Add-on Modules** e clique em **Install Module**.
-2. No campo **Manifest URL** (lá embaixo), cole:
+### Opção 1: pelo Foundry (recomendado)
+
+1. Na tela inicial do Foundry, vá em **Add-on Modules** → **Install Module**.
+2. No campo **Manifest URL**, cole:
 
    ```
    https://github.com/WanderlanLima/rpgzada-mobile/releases/latest/download/module.json
    ```
 
 3. Clique em **Install**.
-4. Abra o mundo e vá em **⚙️ Game Settings → Manage Modules**, marque **RPGzada Mobile** e salve.
 
-Pronto. 🎉
+Com essa opção, o Foundry avisa quando sair versão nova: é só clicar em **Update**.
+
+### Opção 2: baixando o arquivo
+
+1. Baixe o **[module.zip](https://github.com/WanderlanLima/rpgzada-mobile/releases/latest/download/module.zip)**.
+2. Dentro da pasta `Data/modules` do Foundry, crie uma pasta chamada **`rpgzada-mobile`**.
+3. Extraia o conteúdo do zip **dentro** dessa pasta. O arquivo `module.json` precisa ficar direto nela:
+
+   ```
+   Data/modules/rpgzada-mobile/module.json
+   ```
+
+4. Reinicie o Foundry.
 
 > [!TIP]
-> **Atualizações:** quando sair uma versão nova, o Foundry mostra o aviso na lista de módulos. É só clicar em **Update**.
+> **Onde fica a pasta `Data`?** No Foundry, veja em **Configuration → User Data Path**. Os locais comuns são:
+> - **Windows:** `%localappdata%\FoundryVTT\Data`
+> - **macOS:** `~/Library/Application Support/FoundryVTT/Data`
+> - **Linux:** `~/.local/share/FoundryVTT/Data`
+
+### Passo final: ativar no mundo
+
+Abra o mundo e vá em **⚙️ Game Settings → Manage Modules**, marque **RPGzada Mobile** e salve. Pronto! 🎉
+
+> [!NOTE]
+> Funciona no **Foundry v13**. O suporte ao **v14** está em [beta](#-foundry-v14-beta).
 
 ---
 
