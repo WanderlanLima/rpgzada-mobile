@@ -81,7 +81,14 @@
       "MoveCancel": "Cancelar",
       "PlaceOnMap": "Colocar no mapa",
       "PlaceHint": "Toque no mapa onde colocar {name}",
-      "NoTokenPermission": "Você não tem permissão para criar tokens. O mestre libera em Configurações → Permissões (\"Criar novos tokens\")."
+      "NoTokenPermission": "Você não tem permissão para criar tokens. O mestre libera em Configurações → Permissões (\"Criar novos tokens\").",
+      "Select": "Selecionar vários",
+      "SelectHint": "Toque nos tokens para selecionar ou tirar da seleção. Toque no chão para limpar.",
+      "Selected": "{count} selecionado(s)",
+      "SelectAll": "Selecionar todos os meus",
+      "AddToCombat": "Combate",
+      "StartCombat": "Iniciar",
+      "Done": "Concluir"
     },
     "Sheet": {
       "Tab": {
@@ -163,7 +170,9 @@
     "Combat": {
       "YourTurnTitle": "Sua vez!",
       "Round": "Rodada {round}",
-      "EndTurn": "Encerrar turno"
+      "EndTurn": "Encerrar turno",
+      "AlreadyIn": "Esses tokens já estão no combate.",
+      "Added": "{count} token(s) adicionado(s) ao combate."
     },
     "Tip": {
       "Gestures": "Celular: arraste o mapa com um dedo, pinça para zoom, toque no chão para mover seu token, toque duas vezes no token para abrir a ficha e pressione e segure para o menu (clique direito).",
@@ -224,7 +233,9 @@
       "NoBars": "Este token não tem barras configuradas.",
       "Sheet": "Ficha",
       "Hud": "HUD completo",
-      "Target": "Alvo"
+      "Target": "Alvo",
+      "Combat": "Combate",
+      "InCombat": "No combate"
     },
     "Diag": {
       "Title": "Diagnóstico",

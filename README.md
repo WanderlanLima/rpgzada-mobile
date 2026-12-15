@@ -174,9 +174,19 @@ Ficam no canto direito do mapa:
 |:---:|---|
 | 📏 | **Medir distância:** toque no ponto de partida e depois no destino |
 | 🎯 | **Modo alvo:** cada toque num token marca ou desmarca; tocar no chão limpa os alvos |
+| 🔲 | **Selecionar vários:** cada toque num token entra ou sai da seleção, e a barra embaixo permite **colocar os selecionados no combate** |
 | 👣 | **Tocar para mover:** liga ou desliga o "tocar no chão para andar" (vem ligado para jogadores e desligado para o mestre) |
 | 🛠️ | **Ferramentas da cena:** mostra os controles completos do Foundry (paredes, luzes, templates, desenhos) |
 | ⌖ | **Centralizar:** leva a câmera até o seu token. Tocar de novo em 🗺️ **Mapa** na barra faz o mesmo |
+
+#### Selecionar vários tokens e começar um combate
+
+1. No mapa, toque no botão 🔲 **Selecionar vários**.
+2. Toque em cada token que vai para o combate. Tocar de novo tira da seleção, e o botão <kbd>✔✔</kbd> seleciona todos os seus.
+3. Na barra embaixo, toque em **Combate** para colocar os selecionados no combate.
+4. **Mestre:** toque em **Iniciar** para começar o combate.
+
+Também dá para colocar um token só: segure o token e toque em **Combate** no painel rápido.
 
 #### Colocar um token no mapa
 

@@ -1,4 +1,5 @@
 import { t, esc, vibrate, safely, statusEffectList } from "./util.js";
+import { toggleCombat } from "./combat.js";
 
 /**
  * Quick panel for a token (long press on a token you control):
@@ -28,6 +29,7 @@ export class TokenPanel {
       Hooks.on(hook, refresh);
     }
     Hooks.on("deleteToken", doc => { if (doc === this.token?.document) this.close(); });
+    for (const hook of ["createCombatant", "deleteCombatant"]) Hooks.on(hook, () => { if (this.token && !this.el.hidden) this.render(); });
     Hooks.on("canvasReady", () => this.close());
   }
 
@@ -96,6 +98,7 @@ export class TokenPanel {
         ${actor ? `<button type="button" class="rm-btn" data-action="sheet"><i class="fa-solid fa-id-card"></i> ${t("Token.Sheet")}</button>` : ""}
         <button type="button" class="rm-btn" data-action="hud"><i class="fa-solid fa-circle-nodes"></i> ${t("Token.Hud")}</button>
         <button type="button" class="rm-btn ${token.isTargeted ? "primary" : ""}" data-action="target"><i class="fa-solid fa-bullseye"></i> ${t("Token.Target")}</button>
+        <button type="button" class="rm-btn ${token.inCombat ? "primary" : ""}" data-action="combat"><i class="fa-solid fa-shield-halved"></i> ${t(token.inCombat ? "Token.InCombat" : "Token.Combat")}</button>
       </footer>`;
   }
 
@@ -131,6 +134,8 @@ export class TokenPanel {
       case "target":
         token.setTarget(!token.isTargeted, { releaseOthers: false });
         return this.render();
+      case "combat":
+        return safely(() => toggleCombat(token)).then(() => setTimeout(() => this.render(), 50));
     }
   }
 

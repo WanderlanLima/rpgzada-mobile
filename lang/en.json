@@ -81,7 +81,14 @@
       "MoveCancel": "Cancel",
       "PlaceOnMap": "Put on the map",
       "PlaceHint": "Tap the map where {name} should go",
-      "NoTokenPermission": "You aren't allowed to create tokens. The GM can allow it in Settings → Permissions (\"Create New Tokens\")."
+      "NoTokenPermission": "You aren't allowed to create tokens. The GM can allow it in Settings → Permissions (\"Create New Tokens\").",
+      "Select": "Select several",
+      "SelectHint": "Tap tokens to add or remove them from the selection. Tap the ground to clear.",
+      "Selected": "{count} selected",
+      "SelectAll": "Select all of mine",
+      "AddToCombat": "Combat",
+      "StartCombat": "Start",
+      "Done": "Done"
     },
     "Sheet": {
       "Tab": {
@@ -163,7 +170,9 @@
     "Combat": {
       "YourTurnTitle": "Your turn!",
       "Round": "Round {round}",
-      "EndTurn": "End turn"
+      "EndTurn": "End turn",
+      "AlreadyIn": "These tokens are already in the combat.",
+      "Added": "{count} token(s) added to the combat."
     },
     "Tip": {
       "Gestures": "Phone: drag the map with one finger, pinch to zoom, tap the ground to move your token, double-tap your token for its sheet, and press and hold for the menu (right-click).",
@@ -224,7 +233,9 @@
       "NoBars": "This token has no bars set up.",
       "Sheet": "Sheet",
       "Hud": "Full HUD",
-      "Target": "Target"
+      "Target": "Target",
+      "Combat": "Combat",
+      "InCombat": "In combat"
     },
     "Diag": {
       "Title": "Diagnostics",

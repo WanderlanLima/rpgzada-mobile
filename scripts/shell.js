@@ -199,6 +199,7 @@ class MobileShell {
     el.innerHTML = [
       tc ? fab("measure", "fa-solid fa-ruler", t("Map.Measure"), tc.tool === "measure") : "",
       tc ? fab("target", "fa-solid fa-bullseye", t("Map.Target"), tc.tool === "target") : "",
+      tc ? fab("select", "fa-solid fa-object-group", t("Map.Select"), tc.tool === "select") : "",
       tc ? fab("tapmove", "fa-solid fa-shoe-prints", t("Map.TapMove"), tc.tapMove) : "",
       fab("tools", "fa-solid fa-screwdriver-wrench", t("Map.Tools"), tools),
       fab("center", "fa-solid fa-crosshairs", t("Map.Center"))
@@ -214,9 +215,12 @@ class MobileShell {
       case "center": return this.centerOnMine();
       case "measure":
       case "target":
+      case "select": {
         tc.setTool(btn.dataset.action);
-        if (tc.tool) ui.notifications.info(t(btn.dataset.action === "measure" ? "Map.MeasureHint" : "Map.TargetHint"));
+        const hint = { measure: "Map.MeasureHint", target: "Map.TargetHint", select: "Map.SelectHint" }[btn.dataset.action];
+        if (tc.tool) ui.notifications.info(t(hint));
         return;
+      }
       case "tapmove":
         tc.tapMove = !tc.tapMove;
         ui.notifications.info(t(tc.tapMove ? "Map.TapMoveOn" : "Map.TapMoveOff"));
@@ -567,6 +571,10 @@ class MobileShell {
     });
     for (const hook of ["createCombat", "deleteCombat", "combatStart", "updateCombatant", "deleteCombatant"]) {
       Hooks.on(hook, () => this.#updateTurnPanel());
+    }
+
+    for (const hook of ["controlToken", "createCombatant", "deleteCombatant", "updateCombat", "createCombat", "deleteCombat"]) {
+      Hooks.on(hook, () => { if (this.touch?.tool === "select") this.touch.updateSelectBar(); });
     }
 
     Hooks.on("controlToken", (token, controlled) => {

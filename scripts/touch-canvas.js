@@ -1,5 +1,6 @@
 import { MODULE_ID, t, vibrate, dist, safely, setting } from "./util.js";
 import { centerForAnchor, pinchScale, midpoint } from "./view-math.js";
+import { addToCombat, startCombat } from "./combat.js";
 
 const TAP_SLOP = 10;        // px a finger may wander and still count as a tap
 const LONG_PRESS_MS = 550;
@@ -67,7 +68,49 @@ export class CanvasTouch {
     this.cancelMove();
     this.tool = this.tool === tool ? null : tool;
     this.#clearMeasure();
+    this.updateSelectBar();
     this.onToolChange?.();
+  }
+
+  /* -------------------------------------------- */
+  /*  Select several tokens                       */
+  /* -------------------------------------------- */
+
+  /** Bar shown in "select" mode: how many are selected, add them to combat, start the combat. */
+  updateSelectBar() {
+    if (this.tool !== "select") {
+      if (this.selectBar) this.selectBar.hidden = true;
+      return;
+    }
+    if (!this.selectBar) {
+      const el = document.createElement("div");
+      el.id = "rm-select-bar";
+      el.hidden = true;
+      el.addEventListener("click", ev => {
+        const action = ev.target.closest("[data-action]")?.dataset.action;
+        const selected = canvas.tokens?.controlled ?? [];
+        if (action === "combat") safely(() => addToCombat(selected)).then(() => this.updateSelectBar());
+        else if (action === "start") safely(() => startCombat()).then(() => this.updateSelectBar());
+        else if (action === "all") {
+          for (const tk of canvas.tokens.placeables) if (tk.visible && tk.isOwner) tk.control({ releaseOthers: false });
+        }
+        else if (action === "done") this.setTool("select");
+      });
+      document.body.append(el);
+      this.selectBar = el;
+    }
+    const count = canvas.tokens?.controlled?.length ?? 0;
+    const combat = game.combat;
+    const canStart = game.user.isGM && combat && !combat.started && (combat.combatants?.size ?? 0) > 0;
+    this.selectBar.innerHTML = `
+      <i class="fa-solid fa-object-group"></i>
+      <span class="rm-move-text">${t("Map.Selected", { count })}</span>
+      <button type="button" class="rm-btn" data-action="all" aria-label="${t("Map.SelectAll")}"><i class="fa-solid fa-check-double"></i></button>
+      <button type="button" class="rm-btn ${count ? "primary" : ""}" data-action="combat" ${count ? "" : "disabled"}>
+        <i class="fa-solid fa-shield-halved"></i> ${t("Map.AddToCombat")}</button>
+      ${canStart ? `<button type="button" class="rm-btn primary" data-action="start"><i class="fa-solid fa-play"></i> ${t("Map.StartCombat")}</button>` : ""}
+      <button type="button" class="rm-btn" data-action="done" aria-label="${t("Map.Done")}"><i class="fa-solid fa-check"></i></button>`;
+    this.selectBar.hidden = false;
   }
 
   /* -------------------------------------------- */
@@ -468,6 +511,17 @@ export class CanvasTouch {
       const actor = this.placing;
       this.stopPlacing();
       return placeActorAt(actor, world);
+    }
+
+    if (this.tool === "select") {
+      if (token?.isOwner) {
+        vibrate(8);
+        if (token.controlled) token.release();
+        else token.control({ releaseOthers: false });
+      } else if (!token) {
+        canvas.tokens.releaseAll();
+      }
+      return this.updateSelectBar();
     }
 
     if (this.tool === "target") {

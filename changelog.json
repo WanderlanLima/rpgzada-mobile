@@ -1,5 +1,18 @@
 [
   {
+    "version": "0.8.0",
+    "pt": [
+      "Selecionar vários tokens: no mapa, toque no botão de seleção e depois nos tokens.",
+      "Com os tokens selecionados, toque em Combate para colocá-los no combate. O mestre já pode tocar em Iniciar.",
+      "O painel rápido do token (segurar o token) ganhou o botão Combate."
+    ],
+    "en": [
+      "Select several tokens: on the map, tap the selection button, then the tokens.",
+      "With tokens selected, tap Combat to add them to the encounter. The GM can then tap Start.",
+      "The token quick panel (hold a token) has a new Combat button."
+    ]
+  },
+  {
     "version": "0.7.3",
     "pt": [
       "Correção: a opção Colocar no mapa agora aparece ao segurar um ator em Mais → Atores.",

@@ -583,6 +583,36 @@ assert.equal(css.getPropertyValue("--rm-zoom"), "0.85");
   item.remove();
 }
 
+/* ---- select several tokens and add them to combat ---- */
+{
+  nav("map");
+  CONFIG.Token.documentClass = { createCombatants: async docs => log("combatants", docs.map(d => d.id).join(",")) };
+  hero.document.id = "heroTok"; goblin.document.id = "gob";
+  hero.controlled = false; goblin.controlled = false;
+  for (const tk of [hero, goblin]) {
+    tk.control = function () { this.controlled = true; this._controlled = true; Hooks.call("controlToken", this, true); };
+    tk.release = function () { this.controlled = false; this._controlled = false; Hooks.call("controlToken", this, false); };
+  }
+  canvas.tokens.releaseAll();
+  document.querySelector('#rm-fabs [data-action="select"]').click();
+  const sel = document.getElementById("rm-select-bar");
+  assert.ok(sel && !sel.hidden, "selection bar");
+  assert.ok(sel.querySelector('[data-action="combat"]').disabled, "nothing selected yet");
+  const tapAt = async wpt => { const p = toScreen(wpt); const id = 7000 + Math.floor(Math.random() * 1000); touch("pointerdown", p.x, p.y, id); touch("pointerup", p.x, p.y, id); await flush(); };
+  await tapAt(hero.center);
+  goblin.isOwner = true; // GM-like: owns the goblin too
+  await tapAt(goblin.center);
+  assert.equal(sel.querySelector(".rm-move-text").textContent, "2 selecionado(s)");
+  sel.querySelector('[data-action="combat"]').click(); await flush();
+  assert.ok(calls.includes("combatants:heroTok,gob"), calls.slice(-3).join(" | "));
+  await tapAt(hero.center); // tap again: deselect
+  assert.equal(sel.querySelector(".rm-move-text").textContent, "1 selecionado(s)");
+  goblin.isOwner = false;
+  sel.querySelector('[data-action="done"]').click();
+  assert.ok(sel.hidden, "bar closes with the tool");
+  canvas.tokens.releaseAll();
+}
+
 /* ---- "your turn" panel ---- */
 game.combat = { started: true, round: 3, combatant: { name: "Lia", actor, isOwner: true }, nextTurn: async () => log("nextTurn") };
 Hooks.call("updateCombat", game.combat, { turn: 2 });
